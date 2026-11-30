@@ -1,162 +1,180 @@
 # Blockive — Premium Addon For Block
 
-A powerful, high-performance, and elegant collection of premium Gutenberg blocks and dynamic **Template Builder** for WordPress. Design websites with advanced layout controls, styling, responsive controls, and dynamic content without external page builders.
+Blockive adds 25 Gutenberg blocks and a Template Builder for single posts and pages to the WordPress block editor. Accordions, FAQs with schema, tabs, pricing tables, post grids, countdown timers and more, all without writing code.
+
+Blockive only loads a block's files on the pages where that block is actually used.
+
+- **Free on WordPress.org:** all 25 blocks plus the post/page Template Builder
+- **[Blockive Pro](https://mveous.com/products/blockive-premium-addon-for-block-pro/#pricing):** 60 blocks, full-site templates, popups, WooCommerce and Events blocks, and AI site building with ChatGPT and Claude
 
 ---
 
-## Key Highlights
+## Why Blockive
 
-- **Lightweight & High Performance**: Built natively on `@wordpress/scripts` with conditional asset loading—minimal footprint on pages without blocks.
-- **Dynamic Template Builder**: Build custom WordPress single post and page templates using dynamic content blocks and conditional display rules.
-- **Deep Design Controls**: Advanced typography, responsive spacing (margins/padding), multi-stop gradients, box shadows, text shadows, border styling, and animations.
-- **Mobile-First Responsive Design**: Granular controls for desktop, tablet, and mobile breakpoints across all blocks.
-- **Accessibility First (A11y)**: Full keyboard navigation, ARIA attributes, and focus management across interactive blocks (Tabs, Accordions, Sliders).
-- **SEO & Schema.org**: Built-in structured data generation for FAQ and template blocks.
+- **Fast by default.** Assets load per block, per page. Pages without Blockive blocks load nothing extra.
+- **Responsive controls everywhere.** Spacing, typography and layout can be set separately for desktop, tablet and mobile on every block.
+- **Accessible.** Accordion, Tabs and Image Comparison support full keyboard navigation, ARIA attributes and focus management.
+- **Built-in FAQ schema.** The FAQ block outputs Schema.org FAQPage markup automatically.
+- **Templates for posts and pages.** Design one layout and apply it with include/exclude display conditions.
+- **Element Manager.** Turn off blocks you don't use so they stay out of the inserter.
+- **Works with your theme.** Block themes and classic themes that use the block editor are both supported. WPML compatible.
 
 ---
 
-## Included 25 Premium Blocks
+## The 25 free blocks
 
-| Block Name | Description | Key Customization Features |
+| Block | What it's for | Notable options |
 |:---|:---|:---|
-| **Blockive Accordion** | Collapsible content sections ideal for FAQs and documentation. | Expand/collapse speed, active colors, custom open/close icons, independent styling. |
-| **Blockive Business Hours** | Display opening and closing schedules with highlight controls. | Current-day auto-highlighting, typography, row borders, custom time badge format. |
-| **Blockive Button** | Customizable button with icon and badge support. | Hover animations, custom badges, icon placement, gradient and solid fills. |
-| **Blockive Category List** | Styled taxonomy browser for categories and custom taxonomies. | Hierarchy display, grid/list layouts, post-count badges, custom item spacing. |
-| **Blockive Contact Form 7** | Drop-in Contact Form 7 integration with native styling. | Form selection by ID, live preview in editor, custom field and submit button styling. |
-| **Blockive Countdown Timer** | Urgency-inducing timers for sales, launches, and events. | Due date (in the site's time zone) or evergreen per-visitor timer; box or inline style, days/hours/mins/secs labels; when it ends: hide, show a message, or go to another page; styling. |
-| **Blockive Drop Caps** | Editorial-style typographic enhancements for standard paragraphs. | First-letter custom padding, custom margins, colored initials, shapes. |
-| **Blockive FAQ** | Schema-ready accordion style FAQ lists. | Structured data auto-generation, schema support toggle, icon styles. |
-| **Blockive Fun Fact** | Animated milestone statistics and counter block. | Prefix/suffix options, animation speed, layouts, icons, typography. |
-| **Blockive Heading** | Titles with gradients, stroke highlights, and shadows. | Text stroke width/color, linear/radial gradients, multi-layer text shadows. |
-| **Blockive Icon Box** | Feature card displaying an icon, title, description, and link. | Icon position (top/left/right), hover transitions, border/background options. |
-| **Blockive Image Accordion** | Interactive image panels that expand on hover/click. | Custom overlay opacity, animation speed, per-item height, text typography. |
-| **Blockive Image Box** | Image card with badges, title, description, and action button. | Image layout modes, hover zoom effects, styling controls. |
-| **Blockive Image Comparison** | Draggable before/after slider for visual comparisons. | Keyboard-accessible handle, horizontal/vertical orientation, custom labels. |
-| **Blockive Lottie** | Embed lightweight, scalable Lottie vector animations. | Loop, autoplay, speed control, scroll, click, or hover triggers. |
-| **Blockive MailChimp** | Capture newsletter signups with a styled Mailchimp subscription form. | API integration, list selection, custom input field and submit button styling. |
-| **Blockive Pie Chart** | Interactive data visualizations with pie and donut charts. | Custom legend placement, donut/pie toggle, tooltip formatting (Chart.js). |
-| **Blockive Post Grid** | Query-driven grid for showcasing posts, articles, or custom post types. | Custom queries, pagination, category/tag filters, responsive column controls. |
-| **Blockive Pricing Table** | Fully customizable pricing table with features list and CTA. | Ribbon/badge, features checklist, period toggles, button styling. |
-| **Blockive Progress Bar** | Animated linear progress indicators for skills and goals. | Animated steps, custom bar height, percentage display toggle, stripes. |
-| **Blockive Social Icons** | Links to social profiles with custom shapes and animations. | Shape variants (round/circle/square), custom SVG colors, hover animations. |
-| **Blockive Tabs** | Content switchers to organize tabular content. | Segmented pill styling, responsive tab layout, keyboard arrow-key navigation. |
-| **Blockive Team** | Showcase team members with photos, roles, bios, and social links. | Per-member social links, responsive columns, avatar shape and bio styling. |
-| **Blockive Testimonial** | Testimonials slider with star ratings and avatars. | Swiper slider, pausable autoplay, star ratings, avatar styling, navigation arrows. |
-| **Blockive Video** | Responsive video embed with custom cover image and lightbox. | Custom cover image, play button design, lightbox modal playback. |
+| **Accordion** | Collapsible sections for FAQs and docs | Open/close speed, active colors, custom icons |
+| **Business Hours** | Opening hours | Highlights today automatically, row borders, time format |
+| **Button** | Call-to-action buttons | Icons, badges, hover animations, gradient or solid fills |
+| **Category List** | Category and taxonomy navigation | Hierarchy, grid or list layout, post counts |
+| **Contact Form 7** | Style a Contact Form 7 form in the editor | Form picker, live preview, field and button styling |
+| **Countdown Timer** | Launches, sales and events | Fixed date or evergreen per-visitor timer; on expiry hide, show a message or redirect |
+| **Drop Caps** | Editorial first letters | Shape, background, padding, typography |
+| **FAQ** | FAQ lists with structured data | Schema toggle, icon styles |
+| **Fun Fact** | Animated counters and stats | Prefix/suffix, animation speed, icons |
+| **Heading** | Headings that stand out | Gradient text, text stroke, layered text shadows |
+| **Icon Box** | Feature and service cards | Icon position, hover transitions, borders and backgrounds |
+| **Image Accordion** | Image panels that expand on hover or click | Overlay opacity, animation speed, per-item height |
+| **Image Box** | Image cards with text and a button | Layout modes, badges, hover zoom |
+| **Image Comparison** | Before/after slider | Keyboard-accessible handle, horizontal or vertical, labels |
+| **Lottie** | Lightweight vector animations | Autoplay, loop, speed, scroll/click/hover triggers |
+| **Mailchimp** | Newsletter sign-up form | API connection, list selection, field and button styling |
+| **Pie Chart** | Pie and donut charts (Chart.js) | Legend position, tooltip formatting |
+| **Post Grid** | Show posts or custom post types in a grid | Custom queries, category/tag filters, pagination, columns |
+| **Pricing Table** | Plans and pricing | Ribbon badge, feature checklist, period toggle, button styling |
+| **Progress Bar** | Skills and goals | Bar height, percentage label, stripes, animation |
+| **Social Icons** | Links to social profiles | Round, circle or square shapes, colors, hover effects |
+| **Tabs** | Organise content into tabs | Pill style, responsive layout, arrow-key navigation |
+| **Team** | Team members | Photos, roles, bios, social links, columns |
+| **Testimonial** | Testimonial slider | Star ratings, avatars, pausable autoplay, arrows |
+| **Video** | Responsive video | Custom cover image, play button, lightbox |
 
 ---
 
-## Dynamic Template Builder Blocks
+## Template Builder (free)
 
-The plugin includes **16 dynamic template blocks** specifically designed for single post and page template design:
+Go to **Blockive > Templates**, create a template, choose where it applies with display conditions, and build it with these 16 dynamic blocks:
 
-| Template Block | Description |
+| Block | What it shows |
 |:---|:---|
-| **Post Title** | Dynamic post or page heading with H1–H6 tag selection and typography controls. |
-| **Post Content** | Renders post body content with container and layout spacing. |
-| **Featured Image** | Dynamic thumbnail image with aspect ratio, border radius, and overlay styling. |
-| **Featured Video** | Embeds featured post video formats dynamically. |
-| **Author & Author Avatar** | Dynamic author name, biographical info, and circular/square avatar. |
-| **Publish Date & Modified Date** | Publication and last updated date formats with custom prefix icons. |
-| **Categories & Tags** | Dynamic taxonomy badge lists with custom delimiters and links. |
-| **Comments Count** | Dynamic comment count indicator with singular/plural custom labels. |
-| **Reading Time** | Calculates and displays reading time estimates based on word count. |
-| **Breadcrumbs** | SEO-friendly hierarchical navigation trail. |
-| **Previous / Next Navigation** | Post-to-post navigation links with thumbnail previews. |
-| **Related Posts** | Dynamic related articles query based on category or tag matches. |
-| **Post Meta** | Unified meta container to arrange author, date, and comments in a single line. |
+| **Post Title** | The title, as H1–H6 |
+| **Post Content** | The post body |
+| **Featured Image** | The thumbnail, with aspect ratio, radius and overlay |
+| **Featured Video** | The video for video-format posts |
+| **Author** / **Author Avatar** | Author name, bio and avatar |
+| **Publish Date** / **Modified Date** | Formatted dates with optional icons |
+| **Categories** / **Tags** | Linked term lists with custom separators |
+| **Comments Count** | Comment count with singular/plural labels |
+| **Reading Time** | Estimated reading time from the word count |
+| **Breadcrumbs** | Hierarchical navigation trail |
+| **Previous / Next Navigation** | Links to neighbouring posts |
+| **Related Posts** | Posts sharing a category or tag |
+| **Post Meta** | Author, date and comments on one line |
+
+Each template can also hide the theme's title, featured image or comments, or switch to full width.
 
 ---
 
 ## Blockive Pro
- 
- [Blockive Pro](https://mveous.com/products/blockive-premium-addon-for-block-pro/#pricing) is a standalone, full-featured site builder plugin (the free plugin is not required alongside it) that unlocks:
- 
- - **60 Total Blocks (35 additional Pro blocks)**:
-   - **Interactive & Media**: Form (native contact/lead form with 12 field types, email notifications, DB submissions storage, webhooks & spam protection), Media Carousel (with lightbox), Video Playlist, Slides (Ken Burns, touch/swipe), Hotspot (image pins with tooltips), Gallery (with category filters & lightbox), Portfolio, Facebook Embed, Animated Headline, Code Highlight (Prism.js with 19 languages), Off-Canvas panel.
-   - **Navigation & Menus**: Mega Menu (template-driven dropdowns), Menu, Table of Contents (auto-generated with smooth scroll).
-   - **Query & Dynamic Loops**: Loop Grid (custom card template per item), Loop Carousel, Loop Filter (instant AJAX filter buttons), Nested Carousel (slides containing any blocks).
-   - **Commerce & Conversion**: Products, Product Categories, Add to Cart Button, Call to Action, Flip Box (3D flip effects), Price List, Floating Buttons (WhatsApp, Phone, Telegram, Messenger), Link in Bio (mobile-first profile card), Share Buttons, Reviews (half-stars with brand icons), Testimonial Carousel, Google Maps (keyless embed), Progress Tracker, Blockquote.
- - **Full Template Builder (10 Template Kinds)**:
-   - Design Header, Footer, Single Post/Page, Archive, Search Results, 404, Popup, Loop Item, Mega Menu Item, and Section templates with granular Display Conditions (include/exclude rules).
- - **Header & Footer Template Blocks (9)**: Site Logo, Site Title, Site Tagline, Page Title, Search Form (with live instant AJAX search), Menu Cart, Login/Logout, Sitemap, and dynamic Copyright.
- - **Sticky Header**: Responsive sticky navigation with scroll-up reveal, scroll-distance offset, and transition styles.
- - **Archive Template Blocks (2)**: Archive Posts and Archive Products (with native WooCommerce loop or custom Loop Item templates).
- - **Single Post Template Blocks (3 Pro Additions)**: Author Box, Post Comments (threaded native comments & form), and Post Excerpt.
- - **22 WooCommerce Template Blocks**: Product Title, Gallery, Images, Price, Sale Badge, Rating, Add To Cart, SKU, Stock, Short Description, Description, Attributes, Meta, Tabs, Variations, Related Products, Upsells, Cross Sells, WooCommerce Breadcrumb, Store Notices, Category Image, Shop Archive Description.
- - **9 Events Template Blocks**: Event Title, Image, Date, Time, Venue, Organizer, Cost, Map, Register Button.
- - **Popup Builder**: Advanced popups with triggers (page load delay, scroll %, click, exit intent, element scroll, inactivity), frequency rules (once per session, every N days), and advanced device/referrer targeting.
- - **Dynamic Tags**: Inject live `{{post_title}}`, `{{post_custom_field:key}}`, `{{author_name}}`, `{{site_logo}}`, `{{user_name}}`, `{{current_date}}`, etc. into any text or URL field across all blocks.
- - **Site Tools**: Custom Code snippets (`<head>`, `<body>`, `</body>`), Page Transitions (View Transitions API), Custom Fonts manager (upload WOFF2/TTF/OTF), Template Role Manager, Scroll Snap, and Element Manager (toggle unused blocks).
- - **Admin Bar Quick Access**: "Edit Template" dropdown on the live site listing every template active on the current page.
- - **Premium Support & Continuous Updates**.
- 
- ### Free vs. Pro Feature Comparison
- 
- | Feature | Free Version | Pro Version |
- |:---|:---|:---|
- | **Total Blocks** | 25 Blocks | 60 Blocks |
- | **Template Builder** | Single Post / Page Only | Full Site: Single, Header, Footer, Archive, Search, 404, Popup, Loop Item, Mega Menu, Section |
- | **Loop Builder** | ❌ Standard Post Grid | ✅ Loop Grid, Loop Carousel, Loop Filter & Nested Carousel |
- | **Native Form Builder** | ❌ CF7 / Mailchimp only | ✅ Native Form block (12 fields, DB submissions, webhooks, spam guards) |
- | **Header & Footer Blocks** | ❌ | ✅ 9 Site blocks (Site Logo, Live Search, Menu Cart, Login, etc.) |
- | **Sticky Header** | ❌ | ✅ Scroll-up reveal, scroll effects & device controls |
- | **WooCommerce Template Blocks** | ❌ | ✅ 22 dedicated WooCommerce product & shop blocks |
- | **Events Template Blocks** | ❌ | ✅ 9 dedicated single-event template blocks |
- | **Popup Builder** | ❌ | ✅ Exit intent, scroll, click & delay triggers with frequency control |
- | **Dynamic Tags** | ❌ | ✅ Post, Author, Site, User, Custom Fields & Request tokens |
- | **Site Tools & Custom Fonts** | ❌ | ✅ Custom code, Custom fonts upload, View transitions, Role manager |
- | **Admin Bar Template Switcher**| ❌ | ✅ Live template inspector & quick edit |
- | **Plugin Dependency** | Standalone | Standalone (Free plugin not required) |
- | **Support** | Community Support | Dedicated Premium Support |
+
+[Blockive Pro](https://mveous.com/products/blockive-premium-addon-for-block-pro/#pricing) is a standalone plugin. It includes every free block, so you don't need the free plugin as well. When you activate Pro it switches the free plugin off for you, and because both use the same block names and template data, your existing pages and templates keep working.
+
+### AI site building with ChatGPT and Claude
+
+Pro includes its own MCP (Model Context Protocol) server, so you can connect **ChatGPT** or **Claude** to your site and describe what you want instead of building it by hand.
+
+Once connected, the assistant can:
+
+- **Build and edit pages** with Blockive blocks ("Make a pricing page with three plans and an FAQ below it"), and insert, move, duplicate or delete single blocks inside a page.
+- **Write and manage blog posts**, including categories, tags and featured images, and import images into the Media Library.
+- **Create and update templates**: headers, footers, single post layouts, archives, search and 404 pages and popups, with display conditions.
+- **Turn a design into blocks** by converting HTML into Blockive blocks.
+- **Add working forms** to your pages.
+- **Read your site** (pages, posts, theme, active plugins and global styles) before it changes anything.
+
+You stay in control:
+
+- **ChatGPT** connects with an OAuth login that a site administrator approves and can revoke.
+- **Claude** (Claude Code or Claude Desktop) connects with a WordPress Application Password created on the Blockive MCP screen.
+- The assistant is **read-only until you turn on "Let AI edit content"**, and you can switch the MCP server off at any time.
+- Everything starts as a **draft**. The assistant asks before publishing or deleting anything.
+- Every page change is saved as a **revision**, so you can roll back.
+
+### Everything else in Pro
+
+- **60 blocks in total (35 more than free)**
+  - **Interactive and media:** Form (12 field types, email notifications, saved submissions, webhooks, spam protection), Media Carousel, Video Playlist, Slides, Hotspot, Gallery, Portfolio, Facebook Embed, Animated Headline, Code Highlight (19 languages), Off-Canvas.
+  - **Navigation:** Mega Menu, Menu, Table of Contents.
+  - **Loops:** Loop Grid, Loop Carousel, Loop Filter (AJAX), Nested Carousel.
+  - **Commerce and conversion:** Products, Product Categories, Add to Cart Button, Call to Action, Flip Box, Price List, Floating Buttons (WhatsApp, Phone, Telegram, Messenger), Link in Bio, Share Buttons, Reviews, Testimonial Carousel, Google Maps, Progress Tracker, Blockquote.
+- **Full-site Template Builder:** header, footer, single, archive, search, 404, popup, loop item, mega menu item and section templates with include/exclude conditions.
+- **Header and footer blocks (9):** Site Logo, Site Title, Site Tagline, Page Title, live AJAX Search, Menu Cart, Login/Logout, Sitemap, Copyright.
+- **Sticky header** with scroll-up reveal and transition styles.
+- **Archive blocks:** Archive Posts and Archive Products.
+- **Extra single post blocks:** Author Box, Post Comments and Post Excerpt.
+- **22 WooCommerce template blocks** and **9 Events template blocks**.
+- **Popup Builder:** page load, scroll, click, exit-intent, element and inactivity triggers, frequency rules and device/referrer targeting.
+- **Dynamic tags** such as `{{post_title}}`, `{{post_custom_field:key}}`, `{{author_name}}` and `{{current_date}}` in any text or URL field.
+- **Site tools:** code snippets, page transitions (View Transitions API), custom font uploads, template role manager, scroll snap and the Element Manager.
+- **Admin bar shortcut** to edit any template active on the current page.
+- **Priority support and updates.**
+
+### Free vs Pro
+
+| Feature | Free | Pro |
+|:---|:---|:---|
+| Blocks | 25 | 60 |
+| Template Builder | Single posts and pages | Full site: header, footer, archive, search, 404, popup, loop item, mega menu, section |
+| AI site building (MCP) | ❌ | ✅ ChatGPT and Claude |
+| Loop Builder | Post Grid only | ✅ Loop Grid, Loop Carousel, Loop Filter, Nested Carousel |
+| Form builder | Contact Form 7 / Mailchimp blocks | ✅ Native Form block with saved submissions and webhooks |
+| Header and footer blocks | ❌ | ✅ 9 site blocks |
+| Sticky header | ❌ | ✅ |
+| WooCommerce template blocks | ❌ | ✅ 22 blocks |
+| Events template blocks | ❌ | ✅ 9 blocks |
+| Popup Builder | ❌ | ✅ |
+| Dynamic tags | ❌ | ✅ |
+| Site tools and custom fonts | Element Manager | ✅ Code snippets, custom fonts, page transitions, role manager |
+| Installation | Standalone | Standalone (replaces the free plugin) |
+| Support | WordPress.org forum | Priority support |
 
 ---
 
-## Development Setup
+## Development
 
-The project uses the official `@wordpress/scripts` toolchain for bundling, linting, and formatting.
+The plugin is built with the official `@wordpress/scripts` toolchain.
 
-### Prerequisites
+### Requirements
 
-- **WordPress**: 6.8 or newer
-- **PHP**: 7.4 or newer
-- **Node.js**: 18.x or newer
-- **npm**: 9.x or newer
+- WordPress 6.8 or newer
+- PHP 7.4 or newer
+- Node.js 18+ and npm 9+
 
-### Installation & Build Commands
+### Getting started
 
-1. Clone the repository into your WordPress plugins directory:
-   ```bash
-   cd wp-content/plugins/blockive-premium-addon-for-block
-   ```
+```bash
+cd wp-content/plugins/blockive-premium-addon-for-block
+npm install
+npm run start      # watch and rebuild while you work
+npm run build      # production build
+```
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+### Linting and formatting
 
-3. Start hot-reloading development server:
-   ```bash
-   npm run start
-   ```
+```bash
+npm run lint:js
+npm run lint:css
+npm run format
+```
 
-4. Build production assets:
-   ```bash
-   npm run build
-   ```
-
-5. Lint & format code:
-   ```bash
-   npm run lint:js
-   npm run lint:css
-   npm run format
-   ```
+To create a distributable zip, run `npm run plugin-zip`.
 
 ---
 
-## License & Credits
+## License
 
-Distributed under the **GPL-2.0-or-later** License. See `readme.txt` or [GNU General Public License](https://www.gnu.org/licenses/gpl-2.0.html) for details.
+GPL-2.0-or-later. See `readme.txt` or the [GNU General Public License](https://www.gnu.org/licenses/gpl-2.0.html).
 
-Developed by **Mveous**.
+Made by **Mveous**.

@@ -1,6 +1,6 @@
 === Blockive - Premium Addon For Block ===
 Contributors:      deep7197
-Tags:              block, blocks, gutenberg, blockive, block template builder
+Tags:              gutenberg blocks, gutenberg, template builder, blocks, blockive
 Requires at least: 6.8
 Requires PHP:      7.4
 Tested up to:      7.1
@@ -8,13 +8,13 @@ Stable tag:        1.1.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Essential collection of premium Gutenberg blocks and Template Builder for WordPress. Supercharge your site with customizable, performance-optimized blocks.
+25 free Gutenberg blocks plus a Template Builder for single post and page templates. Light, responsive and accessible. No page builder needed.
 
 == Description ==
 
-**Blockive - Premium Addon For Block** is an essential suite of premium Gutenberg blocks and a powerful Template Builder for WordPress. Create stunning, fast, and responsive websites with ease—no bulky page builders or coding required.
+**Blockive** adds 25 Gutenberg blocks and a Template Builder to the WordPress block editor. Use the blocks for accordions, FAQs, pricing tables, tabs, team grids, post grids and more. Use the Template Builder to design your single post and page layouts. You get all of it without installing a bulky page builder, and without writing code.
 
-Every block is engineered with performance and clean code standards in mind, ensuring minimal asset footprints, mobile-first responsive controls, and built-in accessibility (a11y).
+The blocks are built to stay small. CSS and JavaScript load only on pages that actually use a block. Every block has separate spacing and typography controls for desktop, tablet and mobile, and the interactive ones (Accordion, Tabs, Image Comparison) work with a keyboard and use ARIA attributes.
 
 **[Upgrade to Pro!](https://mveous.com/products/blockive-premium-addon-for-block-pro/#pricing)**
 
@@ -37,7 +37,7 @@ Every block is engineered with performance and clean code standards in mind, ens
 2. **Business Hours**: Display opening and closing schedules with current-day highlighting and custom row borders.
 3. **Button**: Highly customizable buttons with icons, badges, hover animations, and preset styles.
 4. **Category List**: Styled taxonomy navigation with post counts, hierarchy view, and flexible grid/list layouts.
-5. **Contact Form 7**: Seamlessly embed and style CF7 forms directly within the Gutenberg editor.
+5. **Contact Form 7**: Embed Contact Form 7 forms and style them inside the Gutenberg editor.
 6. **Countdown Timer**: Urgency-driven countdown timers for product launches, sales, and upcoming events.
 7. **Drop Caps**: Elegant editorial initial capitals with shape, background, and typography options.
 8. **FAQ**: Accordion-style FAQ lists with automatic Schema.org structured data for rich search results.
@@ -94,7 +94,7 @@ Build custom WordPress single post and page templates using dynamic blocks:
 
 ### FREE v/s Pro Comparison
 
-Blockive Pro is a standalone plugin that unlocks full-site editing, popups, and advanced blocks. All your existing free blocks and templates continue to work seamlessly when you upgrade.
+Blockive Pro is a separate plugin that adds full-site editing, popups and more advanced blocks. Your free blocks and templates keep working when you upgrade.
 
 #### Free License
 ✅ **25 Essential Gutenberg blocks**: Available
@@ -111,6 +111,7 @@ Blockive Pro is a standalone plugin that unlocks full-site editing, popups, and 
 ❌ **Mega Menu & Navigation Menu blocks**: Pro Only
 ❌ **Dynamic Tags in text & URL fields**: Pro Only
 ❌ **Custom Fonts & Code Snippets**: Pro Only
+❌ **Full Site Editor MCP**: Pro Only
 
 #### Pro License
 ✅ **Everything in Free**: Included
@@ -124,6 +125,7 @@ Blockive Pro is a standalone plugin that unlocks full-site editing, popups, and 
 ✅ **Mega Menu & Navigation Menu blocks**: Available
 ✅ **Dynamic Tags for text & URL fields**: Available
 ✅ **Site Tools: Custom Fonts, Code Snippets & Role Manager**: Available
+✅ **Full Site Editor MCP**: Available
 ✅ **Priority updates & dedicated 1-on-1 support**: Available
 
 **[Upgrade to Blockive Pro](https://mveous.com/products/blockive-premium-addon-for-block-pro/#pricing)**
@@ -145,17 +147,32 @@ No. Blockive enqueues CSS and JavaScript assets on demand, only loading the asse
 = Can I use Blockive with any WordPress theme? =
 Yes. Blockive works with all standard block themes (Full Site Editing) and classic themes supporting the Gutenberg block editor.
 
+= Are the Gutenberg blocks free? =
+Yes. All 25 blocks and the single post and page Template Builder are free. Pro is a separate plugin that adds more blocks and builders (see the comparison above).
+
+= Can I turn off blocks I don't use? =
+Yes. Go to the Site Tools dashboard and use the Element Manager to switch individual blocks on or off.
+
+= Does the FAQ block add structured data? =
+Yes. The FAQ block outputs Schema.org FAQ markup, which search engines can use for rich results. Whether Google shows them is up to Google.
+
+= Does Blockive work with WPML? =
+Yes. WPML compatibility was added in version 1.1.0.
+
 = How do I create custom single post templates? =
 Go to Blockive > Templates in your WordPress admin dashboard, create a new template, set your display conditions, and build the layout using the Template Blocks.
+
+= Can I use ChatGPT or Claude to build pages with Blockive? =
+Yes, with Blockive Pro. Pro adds an MCP server that ChatGPT and Claude can connect to. The assistant can then build and edit pages and posts with Blockive blocks, create templates, add forms and read your site content. The free plugin does not include MCP.
 
 = What does Blockive Pro add over this free version? =
 Blockive Pro adds 35 additional blocks (including native Form builder, Mega Menu, and Carousels), full-site template building (Header, Footer, Archive, 404, Search), a Popup Builder, WooCommerce and Events blocks, Dynamic Tags, and priority support. See the comparison section above, or [view Blockive Pro pricing](https://mveous.com/products/blockive-premium-addon-for-block-pro/#pricing).
 
 == Screenshots ==
 
-1. Blockive block collection inside the Gutenberg editor.
-2. Free vs Pro
-3. Blockive Accordion block in action with customized styles.
+1. The Blockive Gutenberg block collection in the block inserter.
+2. Free vs Pro comparison tab in the Blockive dashboard.
+3. The Accordion block with custom icon and active-state styles.
 
 == Changelog ==
 
