@@ -56,7 +56,7 @@ class Bpafb_Mcp_Get_Build_Guide_Ability extends Bpafb_Mcp_Ability
 			'8. Contact forms: create-form builds a Contact Form 7 form (the user must install and activate Contact Form 7 first), then insert-form places it. Ask the user which email receives the messages; never invent one.',
 			'9. Check: validate-blocks and preview-page. Fix with update-block (element_id from the result / get-page-tree). Change only what is wrong.',
 			'10. From an HTML design: analyze-html, convert-html-to-blocks, then create-page + save-page with "blocks", and create-template for its "header" / "footer". Improve leftovers with Blockive blocks (search-blocks).',
-			'11. Finish: tell the user in two or three plain lines what you built, then ask once "Shall I publish it now?". Only after a clear yes call publish-content ONCE with the ids of all pages and templates and confirm_publish true, then give the live links. Then list what they still need to do (real images, prices, links, plugins). If publishing is switched off, give the edit links instead.',
+			'11. Finish: tell the user in two or three plain lines what you built and give a share-preview link for the main page (it opens without logging in, also on a phone), then ask once "Shall I publish it now?". Only after a clear yes call publish-content ONCE with the ids of all pages and templates and confirm_publish true, then give the live links. Then list what they still need to do (real images, prices, links, plugins). If publishing is switched off, give the edit links instead.',
 		];
 	}
 

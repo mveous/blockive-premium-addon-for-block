@@ -47,6 +47,7 @@ final class Bpafb_Mcp_Loader
 		new Bpafb_Mcp_Admin_Page();
 		new Bpafb_Mcp_OAuth();
 		Bpafb_Mcp_Editor_Heal::init();
+		Bpafb_Mcp_Share_Preview::init();
 	}
 
 	/**
@@ -99,6 +100,7 @@ final class Bpafb_Mcp_Loader
 		$files = [
 			'class-bpafb-mcp-security.php',
 			'class-bpafb-mcp-cache.php',
+			'class-bpafb-mcp-share-preview.php',
 			'class-bpafb-mcp-oauth.php',
 			'class-bpafb-mcp-ability.php',
 			'class-bpafb-mcp-block-catalog.php',
@@ -119,6 +121,7 @@ final class Bpafb_Mcp_Loader
 			'abilities/class-bpafb-mcp-template-abilities.php',
 			'abilities/class-bpafb-mcp-post-abilities.php',
 			'abilities/class-bpafb-mcp-menu-abilities.php',
+			'abilities/class-bpafb-mcp-share-abilities.php',
 			'abilities/class-bpafb-mcp-integration-abilities.php',
 			'abilities/class-bpafb-mcp-design-abilities.php',
 			'abilities/class-bpafb-mcp-prompt-abilities.php',
