@@ -18,6 +18,10 @@ README.md
 readme.md
 *.md
 !readme.txt
+# The Claude connector bundled with the MCP server (zipped for users on the MCP screen).
+!includes/mcp/connector/**
+!includes/mcp/connector/commands/*.md
+!includes/mcp/connector/skills/build-website/SKILL.md
 docs
 docs/*
 .wordpress-org

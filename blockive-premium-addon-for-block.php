@@ -129,6 +129,11 @@ final class Blockive_Premium_Addon_For_Block_Loader
 		Bpafb_Template_Kinds::get_instance();
 		Bpafb_Template_Theme_Locations::get_instance();
 		Bpafb_Site_Tools::get_instance();
+
+		// MCP server so Claude can build and edit pages with Blockive blocks.
+		// See includes/mcp/class-bpafb-mcp-loader.php.
+		require_once BPAFB_PATH . 'includes/mcp/class-bpafb-mcp-loader.php';
+		Bpafb_Mcp_Loader::boot();
 	}
 
 	/**
