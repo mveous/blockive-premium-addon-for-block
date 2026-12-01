@@ -8,11 +8,11 @@ Stable tag:        1.1.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-25 free Gutenberg blocks plus a Template Builder for single post and page templates. Light, responsive and accessible. No page builder needed.
+26 free Gutenberg blocks, a Template Builder, and an MCP server so Claude can build pages for you. No page builder needed.
 
 == Description ==
 
-**Blockive** adds 25 Gutenberg blocks and a Template Builder to the WordPress block editor. Use the blocks for accordions, FAQs, pricing tables, tabs, team grids, post grids and more. Use the Template Builder to design your single post and page layouts. You get all of it without installing a bulky page builder, and without writing code.
+**Blockive** adds 26 Gutenberg blocks and a Template Builder to the WordPress block editor. Use the blocks for accordions, FAQs, pricing tables, tabs, team grids, post grids and more. Use the Template Builder to design your single post and page layouts. You get all of it without installing a bulky page builder, and without writing code.
 
 The blocks are built to stay small. CSS and JavaScript load only on pages that actually use a block. Every block has separate spacing and typography controls for desktop, tablet and mobile, and the interactive ones (Accordion, Tabs, Image Comparison) work with a keyboard and use ARIA attributes.
 
@@ -28,10 +28,24 @@ The blocks are built to stay small. CSS and JavaScript load only on pages that a
 * **Modern Design Controls**: Gradients, box shadows, text shadows, animations, color states, and hover effects.
 * **Accessible (A11y)**: Built-in keyboard navigation, ARIA attributes, and semantic HTML markup.
 * **SEO Optimized**: Schema.org structured data support for FAQ and template blocks.
+* **Build with Claude (MCP)**: Connect Claude and ask it to build or edit pages, headers, footers and post layouts with Blockive blocks.
 
 ---
 
-### 25 Essential Premium Blocks
+### Build pages with Claude (MCP)
+
+Blockive includes an MCP (Model Context Protocol) server. Connect Claude (claude.ai, Claude Desktop or Claude Code) and describe the page you want. Claude builds it as a draft with real, editable Blockive blocks, never one big HTML block.
+
+* **Connect in minutes**: Go to Blockive Templates > MCP. Paste the server URL into Claude's custom connector and approve access in WordPress, or download a file that sets up Claude Desktop and Claude Code for you.
+* **You stay in control**: Claude can only read your site until you turn on "Let AI Edit Content". Everything it builds starts as a draft, and publishing needs your yes in the chat.
+* **Safe edits**: Every change keeps a revision, deleting only moves items to the trash, and the MCP screen lists recent AI changes.
+* **Turn it off any time**: Switch off the MCP server or disconnect an assistant from the MCP screen.
+
+The MCP server needs WordPress 6.9 or newer (for the Abilities API). Claude on the web needs your site on a public HTTPS address. Blockive Pro adds ChatGPT and more AI assistants.
+
+---
+
+### 26 Essential Premium Blocks
 
 1. **Accordion**: Collapsible content panels with expand/collapse animations, custom icons, and active state styles.
 2. **Business Hours**: Display opening and closing schedules with current-day highlighting and custom row borders.
@@ -58,6 +72,7 @@ The blocks are built to stay small. CSS and JavaScript load only on pages that a
 23. **Team**: Showcase team members with photos, job titles, bios, and social profile links.
 24. **Testimonial**: Testimonials slider with star ratings, author avatars, and customizable autoplay settings.
 25. **Video**: Embed responsive video players with custom cover images, play buttons, and lightbox playback.
+26. **Container**: Flexible rows and columns for page sections, with responsive direction, gap, width and background controls.
 
 ---
 
@@ -97,11 +112,12 @@ Build custom WordPress single post and page templates using dynamic blocks:
 Blockive Pro is a separate plugin that adds full-site editing, popups and more advanced blocks. Your free blocks and templates keep working when you upgrade.
 
 #### Free License
-✅ **25 Essential Gutenberg blocks**: Available
+✅ **26 Essential Gutenberg blocks (now with Container)**: Available
 ✅ **Single Post & Page Template Builder**: Available
 ✅ **Display Conditions (include / exclude rules)**: Available
 ✅ **Advanced styling (margins, padding, borders & animations)**: Available
 ✅ **Element Manager (turn off unused blocks)**: Available
+✅ **MCP server for Claude**: Available
 ✅ **Community support on WordPress.org**: Available
 ❌ **Header & Footer Builder with Sticky Header**: Pro Only
 ❌ **Popup Builder (exit-intent, scroll & delay triggers)**: Pro Only
@@ -111,11 +127,11 @@ Blockive Pro is a separate plugin that adds full-site editing, popups and more a
 ❌ **Mega Menu & Navigation Menu blocks**: Pro Only
 ❌ **Dynamic Tags in text & URL fields**: Pro Only
 ❌ **Custom Fonts & Code Snippets**: Pro Only
-❌ **Full Site Editor MCP**: Pro Only
+❌ **MCP for ChatGPT and more AI assistants**: Pro Only
 
 #### Pro License
 ✅ **Everything in Free**: Included
-✅ **60 Total Blocks (35 additional Pro blocks)**: Available
+✅ **60 Total Blocks (34 additional Pro blocks)**: Available
 ✅ **Full-Site Builder: Header, Footer, Archive, Search & 404**: Available
 ✅ **Sticky Header with scroll-up reveal**: Available
 ✅ **Popup Builder (exit-intent, scroll & delay triggers)**: Available
@@ -125,7 +141,7 @@ Blockive Pro is a separate plugin that adds full-site editing, popups and more a
 ✅ **Mega Menu & Navigation Menu blocks**: Available
 ✅ **Dynamic Tags for text & URL fields**: Available
 ✅ **Site Tools: Custom Fonts, Code Snippets & Role Manager**: Available
-✅ **Full Site Editor MCP**: Available
+✅ **Full Site Editor MCP for Claude, ChatGPT and more**: Available
 ✅ **Priority updates & dedicated 1-on-1 support**: Available
 
 **[Upgrade to Blockive Pro](https://mveous.com/products/blockive-premium-addon-for-block-pro/#pricing)**
@@ -148,7 +164,7 @@ No. Blockive enqueues CSS and JavaScript assets on demand, only loading the asse
 Yes. Blockive works with all standard block themes (Full Site Editing) and classic themes supporting the Gutenberg block editor.
 
 = Are the Gutenberg blocks free? =
-Yes. All 25 blocks and the single post and page Template Builder are free. Pro is a separate plugin that adds more blocks and builders (see the comparison above).
+Yes. All 26 blocks and the single post and page Template Builder are free. Pro is a separate plugin that adds more blocks and builders (see the comparison above).
 
 = Can I turn off blocks I don't use? =
 Yes. Go to the Site Tools dashboard and use the Element Manager to switch individual blocks on or off.
@@ -162,11 +178,22 @@ Yes. WPML compatibility was added in version 1.1.0.
 = How do I create custom single post templates? =
 Go to Blockive > Templates in your WordPress admin dashboard, create a new template, set your display conditions, and build the layout using the Template Blocks.
 
-= Can I use ChatGPT or Claude to build pages with Blockive? =
-Yes, with Blockive Pro. Pro adds an MCP server that ChatGPT and Claude can connect to. The assistant can then build and edit pages and posts with Blockive blocks, create templates, add forms and read your site content. The free plugin does not include MCP.
+= Can I use Claude to build pages with Blockive? =
+Yes. The free plugin includes an MCP server for Claude. Go to Blockive Templates > MCP to connect it. Claude can then build and edit pages and posts with Blockive blocks, create header, footer and single post templates, and read your site content. It needs WordPress 6.9 or newer.
+
+= Can I use ChatGPT or other AI assistants? =
+Yes, with Blockive Pro. Pro adds ChatGPT and more AI assistants to the same MCP server.
 
 = What does Blockive Pro add over this free version? =
-Blockive Pro adds 35 additional blocks (including native Form builder, Mega Menu, and Carousels), full-site template building (Header, Footer, Archive, 404, Search), a Popup Builder, WooCommerce and Events blocks, Dynamic Tags, and priority support. See the comparison section above, or [view Blockive Pro pricing](https://mveous.com/products/blockive-premium-addon-for-block-pro/#pricing).
+Blockive Pro adds 34 additional blocks (including native Form builder, Mega Menu, and Carousels), full-site template building (Header, Footer, Archive, 404, Search), a Popup Builder, WooCommerce and Events blocks, Dynamic Tags, and priority support. See the comparison section above, or [view Blockive Pro pricing](https://mveous.com/products/blockive-premium-addon-for-block-pro/#pricing).
+
+== External services ==
+
+This plugin does not send any data to outside services on its own. The MCP feature only works when you connect an AI assistant yourself:
+
+* **Claude (Anthropic)**: When you connect Claude on the MCP screen, Claude sends requests to your site's MCP address (/wp-json/blockive/mcp) to read and, if you allow it, edit your content. What Claude reads is handled under Anthropic's terms: [Terms of Service](https://www.anthropic.com/legal/consumer-terms), [Privacy Policy](https://www.anthropic.com/legal/privacy). Nothing is sent until you connect Claude, and you can disconnect it at any time.
+* **Images from a link**: When you ask the assistant to add an image from a web address, your site downloads that image into the Media Library. Only the address you or the assistant give is contacted.
+* **Claude Desktop setup file**: The optional setup file runs `npx mcp-remote` on your own computer, which downloads the mcp-remote package from the npm registry ([npm Terms](https://docs.npmjs.com/policies/terms), [npm Privacy](https://docs.npmjs.com/policies/privacy)). Your website does not contact npm.
 
 == Screenshots ==
 
@@ -175,6 +202,10 @@ Blockive Pro adds 35 additional blocks (including native Form builder, Mega Menu
 3. The Accordion block with custom icon and active-state styles.
 
 == Changelog ==
+
+= 1.2.0 =
+* Added an MCP server so Claude can build and edit pages, posts and templates with Blockive blocks.
+* Added the Container block (flexible rows and columns for page sections).
 
 = 1.1.1 =
 * Textual changes.
