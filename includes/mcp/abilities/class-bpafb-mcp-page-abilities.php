@@ -977,7 +977,7 @@ class Bpafb_Mcp_Publish_Content_Ability extends Bpafb_Mcp_Content_Ability
 
 	protected function get_description()
 	{
-		return __('Publishes drafts you built: pages, posts and Blockive Templates (header, footer, single, archive, popup...). IMPORTANT: ask the user in the chat first ("Shall I publish it now?"); call this only after a clear yes, with confirm_publish true. Publish everything in ONE call so the header and footer go live with the pages. Returns the live links.', 'blockive-premium-addon-for-block');
+		return __('Publishes drafts you built: pages, posts and Blockive Templates (header, footer, single). IMPORTANT: ask the user in the chat first ("Shall I publish it now?"); call this only after a clear yes, with confirm_publish true. Publish everything in ONE call so the header and footer go live with the pages. Returns the live links.', 'blockive-premium-addon-for-block');
 	}
 
 	protected function get_input_schema()

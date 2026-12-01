@@ -10,12 +10,12 @@ You are connected to the user's WordPress site through the `blockive-wordpress` 
 If no site is connected yet (the tools only show `connect-site`), ask the user for the website address, WordPress username and Application Password, then call `connect-site`. It checks the login and saves it.
 
 ## Order of preference
-1. Blockive blocks, free and Pro (`list-blocks`, `search-blocks`, `map-design-to-blocks`): container for every section / row / column, heading, button, icon-box, image-box, icon-list, funfact, pricing-table, faq, tabs, testimonial-carousel, team, form, mega-menu.
-2. WordPress core blocks only where no Blockive block fits (core/paragraph for body text, core/image for single images).
+1. Blockive blocks (`list-blocks`, `search-blocks`, `map-design-to-blocks`): container for every section / row / column, heading, button, icon-box, image-box, funfact, pricing-table, faq, tabs, testimonial, team. Use only blocks that `list-blocks` returns.
+2. WordPress core blocks only where no Blockive block fits (core/paragraph for body text, core/list for lists, core/image for single images, core/site-logo and core/navigation in headers).
 3. core/html never for content or layout.
 
 ## Templates
-The header, footer, single-post layout, archives, search, 404 and popups always go into **Blockive Templates**: `create-header-footer` (type header, then footer) or `create-template` (any kind). Check `list-templates` first so you do not make duplicates. Template Builder blocks (tb-site-logo, tb-post-content, tb-archive-posts, tb-copyright, ...) belong only in templates.
+The header, footer and single-post layout always go into **Blockive Templates**: `create-header-footer` (type header, then footer) or `create-template`. Check `list-templates` first so you do not make duplicates. Template Builder blocks (tb-post-title, tb-post-content, ...) belong only in single templates.
 
 ## Steps
 1. `get-build-guide` with the site type, then `check-requirements`.
@@ -26,7 +26,7 @@ The header, footer, single-post layout, archives, search, 404 and popups always 
 6. Give the user the edit link and the preview link, then ask "Shall I publish it now?" and only after a clear yes call `publish-content` with every page and template id.
 
 ## From a design or HTML
-`analyze-html`, then `convert-html-to-blocks`, `create-page` + `save-page`; its header / footer go into `create-template`. Forms become Blockive form blocks: ask which email address should receive the messages.
+`analyze-html`, then `convert-html-to-blocks`, `create-page` + `save-page`; its header / footer go into `create-template`. Forms are left out: ask which email address should receive the messages, then use `create-form` (Contact Form 7) and `insert-form`.
 
 ## Safety
 - Never publish or delete without the user clearly saying yes. Publishing also needs "Let AI Publish" on in the site's MCP settings.

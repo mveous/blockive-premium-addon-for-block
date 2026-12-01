@@ -45,6 +45,76 @@ class Bpafb_Mcp_Block_Guide
 	];
 
 	/**
+	 * Block -> what to use instead when it is not on this site (for
+	 * example a Pro-only block on a site with only the free plugin).
+	 *
+	 * @var array<string,string>
+	 */
+	const FALLBACKS = [
+		'icon-list'            => 'core/list',
+		'testimonial-carousel' => 'testimonial',
+		'reviews'              => 'testimonial',
+		'form'                 => 'contact-form-7',
+		'mega-menu'            => 'core/navigation',
+		'menu'                 => 'core/navigation',
+		'tb-site-logo'         => 'core/site-logo',
+		'tb-site-title'        => 'core/site-title',
+		'tb-copyright'         => 'core/paragraph',
+		'tb-search-form'       => 'core/search',
+		'blockquote'           => 'core/quote',
+		'call-to-action'       => 'container',
+		'slides'               => 'container',
+		'flip-box'             => 'icon-box',
+		'animated-headline'    => 'heading',
+		'gallery'              => 'core/gallery',
+		'media-carousel'       => 'core/gallery',
+		'price-list'           => 'pricing-table',
+		'video-playlist'       => 'video',
+		'loop-grid'            => 'post-grid',
+	];
+
+	/**
+	 * Keeps only blocks this site has, swapping missing ones for their
+	 * fallback (see FALLBACKS).
+	 *
+	 * @param string[] $blocks Short or full block names.
+	 * @return string[]
+	 */
+	public static function available(array $blocks)
+	{
+		$out = [];
+		foreach ($blocks as $block) {
+			if ('' === Bpafb_Mcp_Block_Catalog::resolve($block) && isset(self::FALLBACKS[$block])) {
+				$block = self::FALLBACKS[$block];
+			}
+			if ('' !== Bpafb_Mcp_Block_Catalog::resolve($block)) {
+				$out[] = $block;
+			}
+		}
+		return array_values(array_unique($out));
+	}
+
+	/**
+	 * CORE_TO_BLOCKIVE, limited to Blockive blocks this site has.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function core_alternatives()
+	{
+		static $out = null;
+		if (null !== $out) {
+			return $out;
+		}
+		$out = [];
+		foreach (self::CORE_TO_BLOCKIVE as $core => $alt) {
+			if ('' !== Bpafb_Mcp_Block_Catalog::resolve(strtok($alt, ' '))) {
+				$out[$core] = $alt;
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * @return array<string,array> short name => guide.
 	 */
 	public static function all()
@@ -217,7 +287,7 @@ class Bpafb_Mcp_Block_Guide
 	 */
 	public static function component_map()
 	{
-		return [
+		return array_map([self::class, 'available'], [
 			'section'      => ['container'],
 			'row'          => ['container'],
 			'columns'      => ['container'],
@@ -272,6 +342,6 @@ class Bpafb_Mcp_Block_Guide
 			'comparison'   => ['image-comparison', 'pricing-table'],
 			'chart'        => ['pie-chart'],
 			'code'         => ['code-highlight'],
-		];
+		]);
 	}
 }

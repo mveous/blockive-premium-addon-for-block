@@ -213,7 +213,7 @@ class Bpafb_Mcp_Get_Taxonomies_Ability extends Bpafb_Mcp_Ability
 
 	protected function get_description()
 	{
-		return __('Categories, tags and other taxonomies with their terms (ids, names, counts) - for post grids, loop filters and archive template conditions. Read-only.', 'blockive-premium-addon-for-block');
+		return __('Categories, tags and other taxonomies with their terms (ids, names, counts) - for post grids. Read-only.', 'blockive-premium-addon-for-block');
 	}
 
 	protected function get_input_schema()

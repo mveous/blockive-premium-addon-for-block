@@ -51,9 +51,9 @@ class Bpafb_Mcp_Get_Build_Guide_Ability extends Bpafb_Mcp_Ability
 			'3. create-page (draft). You can pass the whole page as "blocks" at once, or build it step by step.',
 			'4. Every section is a Blockive "container" at the top level: {"block":"container","attrs":{"contentWidth":"boxed","direction":"column","gap":24,"bpafbContainerPaddingTop":80,"bpafbContainerPaddingBottom":80,"bpafbHtmlId":"pricing"}, "inner":[...]}. Give each section a bpafbHtmlId matching its menu anchor. Backgrounds: bpafbContainerBgColor, bpafbContainerBgGradient (bpafbContainerBgType "gradient"), or bpafbContainerBgImageUrl (bpafbContainerBgType "image") + bpafbContainerOverlayColor. Use contentWidth "full" with an inner boxed container for edge-to-edge colour bands.',
 			'5. Rows of cards: an inner container {"direction":"row","wrap":"wrap","gap":24,"directionMobile":"column"} holding the cards; give each card bpafbContainerWidth 30 + bpafbContainerWidthUnit "%" for 3 per row (22 for 4, 47 for 2). Cards that hold several blocks are containers with containerWidth 30, containerWidthUnit "%" and containerWidthMobile 100.',
-			'6. Call get-block-schema before using a block for the first time (exact attribute names, list item shapes, example). Use Blockive blocks: heading, button, icon-box, image-box, icon-list, funfact, pricing-table, faq, tabs, testimonial-carousel, team, form, ... core/paragraph only for body text and core/image for single images.',
-			'7. A whole website needs a header and a footer: create-header-footer (type "header", then "footer"), or create-template kind header / footer with your own blocks (tb-site-logo, mega-menu or menu, button; footer: about text, icon-list link columns, contact icon-list, social-icons, tb-copyright). Never put the header or footer inside page content. Blogs also get a single (post) template, an archive template and a 404 template.',
-			'8. Contact forms: the Blockive "form" block works without any plugin (create-form builds it). Ask the user which email receives the messages (emailTo); never invent one.',
+			'6. Call get-block-schema before using a block for the first time (exact attribute names, list item shapes, example). Use Blockive blocks: heading, button, icon-box, image-box, funfact, pricing-table, faq, tabs, testimonial, team, ... core/paragraph for body text, core/list for lists and core/image for single images.',
+			'7. A whole website needs a header and a footer: create-header-footer (type "header", then "footer"), or create-template kind header / footer with your own blocks (core/site-logo or core/site-title, core/navigation, button; footer: about text, core/list link columns, contact details, social-icons, a copyright paragraph). Never put the header or footer inside page content. Blogs also get a single (post) template.',
+			'8. Contact forms: create-form builds a Contact Form 7 form (the user must install and activate Contact Form 7 first), then insert-form places it. Ask the user which email receives the messages; never invent one.',
 			'9. Check: validate-blocks and preview-page. Fix with update-block (element_id from the result / get-page-tree). Change only what is wrong.',
 			'10. From an HTML design: analyze-html, convert-html-to-blocks, then create-page + save-page with "blocks", and create-template for its "header" / "footer". Improve leftovers with Blockive blocks (search-blocks).',
 			'11. Finish: tell the user in two or three plain lines what you built, then ask once "Shall I publish it now?". Only after a clear yes call publish-content ONCE with the ids of all pages and templates and confirm_publish true, then give the live links. Then list what they still need to do (real images, prices, links, plugins). If publishing is switched off, give the edit links instead.',
@@ -66,15 +66,15 @@ class Bpafb_Mcp_Get_Build_Guide_Ability extends Bpafb_Mcp_Ability
 	public static function rules()
 	{
 		return [
-			'BLOCKIVE FIRST, ALWAYS: every heading = Blockive heading, every button = Blockive button, sections / rows / columns = Blockive container, cards = icon-box / image-box / flip-box, lists = icon-list, counters = funfact, FAQ = faq, pricing = pricing-table, tabs = tabs, testimonials = testimonial-carousel / reviews, forms = form, menus = mega-menu / menu. A core block is allowed only when no Blockive block fits (body paragraphs, a single image, a spacer).',
-			'Blockive free and Pro blocks are equally preferred (all are in the "blockive-premium-addon-for-block" namespace).',
-			'Header, footer, single-post, archive, search, 404 and popup designs ALWAYS go into Blockive Templates (create-template / create-header-footer), never into page content. Template Builder blocks (tb-*) belong only in templates.',
+			'BLOCKIVE FIRST, ALWAYS: every heading = Blockive heading, every button = Blockive button, sections / rows / columns = Blockive container, cards = icon-box / image-box, counters = funfact, FAQ = faq, pricing = pricing-table, tabs = tabs, testimonials = testimonial. A core block is allowed only when no Blockive block fits (body paragraphs, lists, a single image, a spacer, the site logo and navigation menu).',
+			'Only use blocks that list-blocks returns. Blocks that are not listed are not installed on this site.',
+			'Header, footer and single-post designs ALWAYS go into Blockive Templates (create-template / create-header-footer), never into page content. Template Builder blocks (tb-*) belong only in single templates.',
 			'Never use core/html for content or layout. Build real blocks.',
 			'Match the user\'s content, section order, copy and colours. Do not invent facts, prices, phone numbers, addresses, emails, social profile URLs or testimonials of real people; use clearly marked placeholders and list them.',
 			'Images: use URLs the user gave (import-image copies them into the Media Library), images already on the site (list-media), or skip the image. Never invent image URLs.',
 			'Icons are Font Awesome 6 classes, e.g. "fa-solid fa-bolt", "fa-solid fa-shield-halved", "fa-brands fa-instagram".',
 			'One h1 per page (the hero headline); section titles level 2; card titles level 3.',
-			'Blocks go inside containers; containers can nest. Only container, nested-carousel (+ nested-carousel-slide) and off-canvas hold other Blockive blocks.',
+			'Blocks go inside containers; containers can nest. Only the container holds other Blockive blocks.',
 			'Everything is built as a draft. Publishing and deleting need the user\'s explicit yes.',
 		];
 	}
@@ -88,14 +88,9 @@ class Bpafb_Mcp_Get_Build_Guide_Ability extends Bpafb_Mcp_Ability
 		$all      = [];
 		$sections = [];
 		foreach ($plan['sections'] as $section) {
-			$available = [];
-			foreach ($section['blocks'] as $short) {
-				if ('' !== Bpafb_Mcp_Block_Catalog::resolve($short)) {
-					$available[] = $short;
-					$all[]       = $short;
-				}
-			}
-			$sections[] = ['section' => $section['id'], 'blocks' => $available, 'note' => $section['note']];
+			$available  = Bpafb_Mcp_Block_Guide::available($section['blocks']);
+			$all        = array_merge($all, $available);
+			$sections[] =['section' => $section['id'], 'blocks' => $available, 'note' => $section['note']];
 		}
 
 		$plugins = Bpafb_Mcp_Site_Planner::check_capabilities($plan['capabilities']);
@@ -130,13 +125,15 @@ class Bpafb_Mcp_Get_Build_Guide_Ability extends Bpafb_Mcp_Ability
 			'workflow'            => self::workflow(),
 			'rules'               => self::rules(),
 			'sections'            => $sections,
-			'templates_needed'    => $plan['templates'],
+			'templates_needed'    => array_values(array_filter($plan['templates'], static function ($t) {
+				return isset(Bpafb_Mcp_Templates::kinds()[strtok($t, ' ')]);
+			})),
 			'existing_templates'  => $existing,
 			'block_requirements'  => $needs,
 			'plugin_requirements' => $plugins,
 			'tell_the_user'       => $tell,
 			'blockive_catalog'    => $catalog,
-			'core_to_blockive'    => Bpafb_Mcp_Block_Guide::CORE_TO_BLOCKIVE,
+			'core_to_blockive'    => Bpafb_Mcp_Block_Guide::core_alternatives(),
 			'available_plans'     => array_keys($plans),
 		];
 	}

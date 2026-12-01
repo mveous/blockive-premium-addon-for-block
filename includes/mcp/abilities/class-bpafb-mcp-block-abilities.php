@@ -27,7 +27,7 @@ class Bpafb_Mcp_List_Blocks_Ability extends Bpafb_Mcp_Ability
 
 	protected function get_description()
 	{
-		return __('Lists every Blockive block (free and Pro, source "blockive") with what it is for, its page-section group, what it needs, and whether it holds other blocks - then the WordPress core blocks allowed as a fallback (source "core"). ALWAYS use a Blockive block when one fits; core blocks only for body text (core/paragraph), single images (core/image) or what no Blockive block covers. Read-only.', 'blockive-premium-addon-for-block');
+		return __('Lists every Blockive block (source "blockive", only the ones installed on this site) with what it is for, its page-section group, what it needs, and whether it holds other blocks - then the WordPress core blocks allowed as a fallback (source "core"). ALWAYS use a Blockive block when one fits; core blocks only for body text (core/paragraph), single images (core/image) or what no Blockive block covers. Read-only.', 'blockive-premium-addon-for-block');
 	}
 
 	protected function get_input_schema()
@@ -64,7 +64,7 @@ class Bpafb_Mcp_List_Blocks_Ability extends Bpafb_Mcp_Ability
 		];
 		if (!isset($input['include_core']) || $input['include_core']) {
 			$out['core_fallback']    = Bpafb_Mcp_Block_Catalog::list_core();
-			$out['core_to_blockive'] = Bpafb_Mcp_Block_Guide::CORE_TO_BLOCKIVE;
+			$out['core_to_blockive'] = Bpafb_Mcp_Block_Guide::core_alternatives();
 		}
 		$out['next'] = 'Call get-block-schema for each block before using it the first time.';
 		return $out;

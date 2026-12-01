@@ -128,7 +128,7 @@ class Bpafb_Mcp_Check_Site_Prompt extends Bpafb_Mcp_Prompt_Ability
 		$type = trim((string) ($input['site_type'] ?? ''));
 		return $this->message(
 			'Call blockive-check-requirements' . ('' !== $type ? ' with site_type "' . $type . '"' : '') . ' and blockive-list-templates. ' .
-			'Then explain in plain, non-technical words: (1) what is ready (Blockive\'s own form block counts as a working contact form), (2) each plugin the site owner still needs to install or activate and why, with the link from the result, (3) which Blockive Templates are missing (header, footer, and for blogs single / archive / 404), (4) the order to do it in. ' .
+			'Then explain in plain, non-technical words: (1) what is ready (a placed Contact Form 7 form counts as a working contact form), (2) each plugin the site owner still needs to install or activate and why, with the link from the result, (3) which Blockive Templates are missing (header, footer, and for blogs a single post template), (4) the order to do it in. ' .
 			'You cannot install plugins; do not claim you did. Offer to build the missing templates and pages.'
 		);
 	}
@@ -199,7 +199,7 @@ class Bpafb_Mcp_Make_It_Work_Prompt extends Bpafb_Mcp_Prompt_Ability
 		$page = trim((string) ($input['page'] ?? ''));
 		return $this->message(
 			'Make the ' . ('' !== $page ? 'page "' . $page . '"' : 'page the user means (use blockive-list-pages and ask if unclear)') . ' fully functional. ' .
-			'1) blockive-get-page-tree and blockive-validate-blocks to find form blocks without emailTo, placeholder links ("#"), buttons that go nowhere, missing images, and parts that need a plugin (booking, shop, newsletter). ' .
+			'1) blockive-get-page-tree and blockive-validate-blocks to find contact sections without a working form, placeholder links ("#"), buttons that go nowhere, missing images, and parts that need a plugin (booking, shop, newsletter). ' .
 			'2) For each need call blockive-get-integration-options and ask the user ONE grouped question: which option for each, the email address that should receive form messages, and the real links. Never choose a plugin or an email address for them. ' .
 			'3) Act on the answers: update-block (emailTo, links), create-form (Blockive form, or CF7 / Mveous) and insert-form for plugin forms. For plugins you cannot create forms in, tell the user exactly what to create and what to send you. ' .
 			'4) You cannot install plugins: tell the user what to install and wait. ' .

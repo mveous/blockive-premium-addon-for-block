@@ -203,8 +203,8 @@ class Bpafb_Mcp_Block_Tree
 		if ($blockive && Bpafb_Mcp_Block_Catalog::is_template_only($short) && !empty($context['post_type']) && Bpafb_Mcp_Template_Type::POST_TYPE !== $context['post_type']) {
 			$warnings[] = sprintf('"%s" shows the current post / site data and is meant for Blockive Templates (create-template), not a normal %s.', $short, $context['post_type']);
 		}
-		if (!$blockive && isset(Bpafb_Mcp_Block_Guide::CORE_TO_BLOCKIVE[$name])) {
-			$warnings[] = sprintf('%s used; the Blockive alternative is "%s". Prefer Blockive blocks.', $name, Bpafb_Mcp_Block_Guide::CORE_TO_BLOCKIVE[$name]);
+		if (!$blockive && isset(Bpafb_Mcp_Block_Guide::core_alternatives()[$name])) {
+			$warnings[] = sprintf('%s used; the Blockive alternative is "%s". Prefer Blockive blocks.', $name, Bpafb_Mcp_Block_Guide::core_alternatives()[$name]);
 		}
 
 		$attrs = self::sanitize_attrs($name, $node['attrs'], $warnings);
@@ -885,8 +885,8 @@ class Bpafb_Mcp_Block_Tree
 			if ($blockive && !$is_template && Bpafb_Mcp_Block_Catalog::is_template_only($short)) {
 				$warnings[] = $path . ': "' . $short . '" is a Template Builder block; on a normal page it only shows this page\'s own data.';
 			}
-			if (!$blockive && isset(Bpafb_Mcp_Block_Guide::CORE_TO_BLOCKIVE[$name])) {
-				$suggestions[] = $path . ': replace ' . $name . ' with Blockive "' . Bpafb_Mcp_Block_Guide::CORE_TO_BLOCKIVE[$name] . '".';
+			if (!$blockive && isset(Bpafb_Mcp_Block_Guide::core_alternatives()[$name])) {
+				$suggestions[] = $path . ': replace ' . $name . ' with Blockive "' . Bpafb_Mcp_Block_Guide::core_alternatives()[$name] . '".';
 			}
 			if ('core/html' === $name) {
 				$warnings[] = $path . ': core/html block. Use real blocks for content and layout.';
