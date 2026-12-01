@@ -1,0 +1,30 @@
+{
+  "name": "blockive-wordpress-builder",
+  "version": "1.0.0",
+  "description": "Build and edit block-editor (Gutenberg) pages on your WordPress site with Claude. Connects to the site's Blockive MCP server (Blockive blocks and templates first).",
+  "author": {
+    "name": "Mveous"
+  },
+  "license": "GPL-2.0-or-later",
+  "userConfig": {
+    "site_url": {
+      "type": "string",
+      "title": "Website address",
+      "description": "For example https://example.com (no slash at the end)",
+      "required": false
+    },
+    "username": {
+      "type": "string",
+      "title": "WordPress username",
+      "description": "The administrator username you log in with",
+      "required": false
+    },
+    "app_password": {
+      "type": "string",
+      "title": "Application Password",
+      "description": "WordPress: Users, Profile, Application Passwords",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}
