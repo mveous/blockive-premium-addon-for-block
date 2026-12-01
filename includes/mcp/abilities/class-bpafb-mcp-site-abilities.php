@@ -26,7 +26,7 @@ class Bpafb_Mcp_Get_Site_Information_Ability extends Bpafb_Mcp_Ability
 
 	protected function get_description()
 	{
-		return __('Site name, tagline, address, language, logo, homepage / blog page, permalink setting and the WordPress menus (ids for the Blockive Menu block). Read-only.', 'blockive-premium-addon-for-block');
+		return __('Site name, tagline, address, language, logo, homepage / blog page, permalink setting the WordPress menus and the theme menu locations (create or change menus with save-menu). Read-only.', 'blockive-premium-addon-for-block');
 	}
 
 	protected function get_input_schema()
@@ -60,6 +60,9 @@ class Bpafb_Mcp_Get_Site_Information_Ability extends Bpafb_Mcp_Ability
 			'posts_page'    => (int) get_option('page_for_posts'),
 			'permalinks'    => (string) get_option('permalink_structure'),
 			'menus'         => $menus,
+			'menu_locations' => array_map(static function ($label, $slug) {
+				return ['location' => $slug, 'label' => $label, 'menu_id' => (int) (get_nav_menu_locations()[$slug] ?? 0)];
+			}, get_registered_nav_menus(), array_keys(get_registered_nav_menus())),
 			'counts'        => ['pages' => (int) wp_count_posts('page')->publish, 'posts' => (int) wp_count_posts('post')->publish],
 		];
 	}

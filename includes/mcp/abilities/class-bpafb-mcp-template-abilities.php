@@ -229,7 +229,7 @@ class Bpafb_Mcp_Create_Header_Footer_Ability extends Bpafb_Mcp_Content_Ability
 
 	protected function get_description()
 	{
-		return __('Creates the site header or footer as a Blockive Template (shown on the entire site once published, on any theme). With starter true it is pre-filled: header = site logo + menu (links you pass in menu_items) + a button; footer = about text, link list, contact list, social icons, copyright. Adjust it afterwards with the block tools. Returns header_footer_id.', 'blockive-premium-addon-for-block');
+		return __('Creates the site header or footer as a Blockive Template (shown on the entire site once published, on any theme). With starter true it is pre-filled: header = site logo + menu (from menu_id, or the links you pass in menu_items) + a button; footer = about text, link list, contact list, social icons, copyright. Adjust it afterwards with the block tools. Returns header_footer_id.', 'blockive-premium-addon-for-block');
 	}
 
 	protected function get_input_schema()
@@ -241,7 +241,8 @@ class Bpafb_Mcp_Create_Header_Footer_Ability extends Bpafb_Mcp_Content_Ability
 				'type'        => ['type' => 'string', 'enum' => ['header', 'footer']],
 				'title'       => ['type' => 'string'],
 				'starter'     => ['type' => 'boolean', 'default' => true],
-				'menu_items'  => ['type' => 'array', 'items' => ['type' => 'object'], 'description' => '[{"title":"Home","link":"/"},{"title":"Pricing","link":"#pricing"}]'],
+				'menu_id'     => ['type' => 'integer', 'description' => 'Use the top-level links of this WordPress menu (from save-menu) in the header.'],
+				'menu_items'  => ['type' => 'array', 'items' => ['type' => 'object'], 'description' => 'Or give links directly: [{"title":"Home","link":"/"},{"title":"Pricing","link":"#pricing"}]'],
 				'button'      => ['type' => 'object', 'description' => '{"text":"Get started","url":"#contact"}'],
 				'about'       => ['type' => 'string', 'description' => 'Footer: one or two sentences about the business.'],
 				'contact'     => ['type' => 'array', 'items' => ['type' => 'string'], 'description' => 'Footer: real phone / email / address lines.'],
@@ -273,6 +274,13 @@ class Bpafb_Mcp_Create_Header_Footer_Ability extends Bpafb_Mcp_Content_Ability
 		$bg     = isset($colors['background']) ? $colors['background'] : ('header' === $type ? '#ffffff' : '#f1f5f9');
 		$accent = isset($colors['accent']) ? $colors['accent'] : '#4f46e5';
 		$items  = [];
+		if (!empty($input['menu_id'])) {
+			foreach ((array) wp_get_nav_menu_items((int) $input['menu_id']) as $i => $menu_item) {
+				if (empty($menu_item->menu_item_parent)) {
+					$items[] = ['id' => (string) ($i + 1), 'title' => $menu_item->title, 'link' => $menu_item->url, 'linkNewTab' => '_blank' === $menu_item->target, 'hasDropdown' => false, 'templateId' => 0];
+				}
+			}
+		}
 		foreach ((array) ($input['menu_items'] ?? []) as $i => $item) {
 			$item    = (array) $item;
 			$items[] = ['id' => (string) ($i + 1), 'title' => sanitize_text_field($item['title'] ?? ('Item ' . ($i + 1))), 'link' => esc_url_raw($item['link'] ?? '#'), 'linkNewTab' => false, 'hasDropdown' => false, 'templateId' => 0];
