@@ -2,8 +2,8 @@
 /**
  * Blockive Template Builder, for the AI: list, create and configure
  * Blockive Templates (the `blockive_template` post type) - headers,
- * footers, single-post layouts, archives, search, 404, popups, loop items,
- * mega-menu dropdowns and reusable sections.
+ * footers and single-post layouts. Blockive Pro adds more kinds through
+ * the `bpafb/mcp/template_kinds` filter.
  *
  * Uses the same post meta the Template Builder's own editor panels write,
  * so a template made here opens and works exactly like one made by hand.
@@ -35,18 +35,19 @@ class Bpafb_Mcp_Templates
 	 */
 	public static function kinds()
 	{
-		return [
-			'header'         => ['label' => 'Header', 'shown_by' => 'display conditions (usually entire_site)', 'must_contain' => 'tb-site-logo (or tb-site-title), a menu (menu / mega-menu), and usually a button', 'tip' => 'Replaces the theme header on any theme. One container row: logo left, menu center/right, CTA button right.'],
-			'footer'         => ['label' => 'Footer', 'shown_by' => 'display conditions (usually entire_site)', 'must_contain' => 'about text, link columns (icon-list / tb-sitemap), contact details, social-icons, tb-copyright', 'tip' => 'Replaces the theme footer on any theme.'],
-			'single'         => ['label' => 'Single post / page layout', 'shown_by' => 'post_type (e.g. "post") + scope "all" or specific ids', 'must_contain' => 'tb-post-content (the post body), usually tb-post-title, tb-featured-image, tb-post-meta', 'tip' => 'Designs how every blog post (or product, or CPT item) looks.'],
-			'archive'        => ['label' => 'Archive (blog / category / tag list)', 'shown_by' => 'display conditions (post_type_archive, taxonomy_archive, author_archive, date_archive)', 'must_contain' => 'tb-page-title and tb-archive-posts', 'tip' => 'For the blog index page use the condition post_type_archive with value "post".'],
-			'search'         => ['label' => 'Search results', 'shown_by' => 'condition search', 'must_contain' => 'tb-page-title, tb-search-form, tb-archive-posts', 'tip' => ''],
-			'404'            => ['label' => '404 page', 'shown_by' => 'condition 404', 'must_contain' => 'a heading, tb-search-form and a button home', 'tip' => ''],
-			'popup'          => ['label' => 'Popup', 'shown_by' => 'display conditions + a trigger (page_load, scroll, click, exit_intent, element, inactivity)', 'must_contain' => 'any blocks (newsletter form, offer, CTA)', 'tip' => 'Set popup.trigger_type and popup.trigger_value (seconds for page_load/inactivity, % for scroll, CSS selector for click/element).'],
-			'loop-item'      => ['label' => 'Loop item (one card of a Loop Grid / Carousel)', 'shown_by' => 'placed by loop-grid / loop-carousel (templateId)', 'must_contain' => 'tb-featured-image, tb-post-title, tb-post-excerpt / tb-post-meta', 'tip' => 'Build the card, then insert a loop-grid with templateId = this template id.'],
-			'mega-menu-item' => ['label' => 'Mega menu dropdown', 'shown_by' => 'placed by a mega-menu item (templateId)', 'must_contain' => 'any blocks (columns of links, images)', 'tip' => ''],
-			'section'        => ['label' => 'Reusable section', 'shown_by' => 'placed by the "template" block (templateId)', 'must_contain' => 'any blocks', 'tip' => 'Edit once, updates everywhere it is placed.'],
+		$kinds = [
+			'header' => ['label' => 'Header', 'shown_by' => 'the entire site', 'must_contain' => 'core/site-logo (or core/site-title), a core/navigation menu, and usually a button', 'tip' => 'Replaces the theme header on any theme. One container row: logo left, menu center/right, CTA button right.'],
+			'footer' => ['label' => 'Footer', 'shown_by' => 'the entire site', 'must_contain' => 'about text, link columns (core/list), contact details, social-icons and a copyright line', 'tip' => 'Replaces the theme footer on any theme.'],
+			'single' => ['label' => 'Single post / page layout', 'shown_by' => 'post_type ("post" or "page"), all items of that type', 'must_contain' => 'tb-post-content (the post body), usually tb-post-title, tb-featured-image, tb-post-meta', 'tip' => 'Designs how every blog post (or every page) looks.'],
 		];
+
+		/**
+		 * Template kinds the AI may create. Blockive Pro adds archive,
+		 * search, 404, popup, loop items and more.
+		 *
+		 * @param array<string,array> $kinds
+		 */
+		return (array) apply_filters('bpafb/mcp/template_kinds', $kinds);
 	}
 
 	/**
@@ -192,12 +193,21 @@ class Bpafb_Mcp_Templates
 
 		if ('single' === $kind) {
 			$type = isset($args['post_type']) ? sanitize_key($args['post_type']) : (string) get_post_meta($id, self::META_TYPE, true);
-			if ('' === $type || !post_type_exists($type)) {
+			$allowed = (array) apply_filters('bpafb_free_template_types', Bpafb_Template_Post_Type::FREE_TEMPLATE_TYPES);
+			if ('' === $type || !post_type_exists($type) || !in_array($type, $allowed, true)) {
+				if ('' !== $type && 'post' !== $type) {
+					$warnings[] = sprintf('Single templates can target only: %s. Used "post".', implode(', ', $allowed));
+				}
 				$type = 'post';
 			}
 			update_post_meta($id, self::META_TYPE, $type);
 			$ids   = isset($args['ids']) ? array_values(array_filter(array_map('absint', (array) $args['ids']))) : [];
 			$scope = isset($args['scope']) && 'specific' === $args['scope'] ? 'specific' : (empty($ids) ? 'all' : 'specific');
+			if ('specific' === $scope && !Bpafb_Template_Display_Conditions::is_specific_scope_enabled()) {
+				$warnings[] = 'This template applies to all items of its post type (choosing specific posts needs Blockive Pro).';
+				$scope = 'all';
+				$ids   = [];
+			}
 			update_post_meta($id, self::META_SCOPE, $scope);
 			update_post_meta($id, self::META_IDS, $ids);
 		}
@@ -215,22 +225,15 @@ class Bpafb_Mcp_Templates
 			update_post_meta($id, self::META_LAYOUT, $value);
 		}
 
-		if ('popup' === $kind && !empty($args['popup']) && is_array($args['popup'])) {
-			$p     = $args['popup'];
-			$types = class_exists('Bpafb_Pro_Popup_Builder') ? Bpafb_Pro_Popup_Builder::TRIGGER_TYPES : ['page_load', 'scroll', 'click', 'exit_intent', 'element', 'inactivity'];
-			if (!empty($p['trigger_type']) && in_array($p['trigger_type'], $types, true)) {
-				update_post_meta($id, '_bpafb_popup_trigger_type', $p['trigger_type']);
-			}
-			if (isset($p['trigger_value'])) {
-				update_post_meta($id, '_bpafb_popup_trigger_value', sanitize_text_field((string) $p['trigger_value']));
-			}
-			if (!empty($p['frequency']) && in_array($p['frequency'], ['always', 'session', 'days'], true)) {
-				update_post_meta($id, '_bpafb_popup_frequency', $p['frequency']);
-			}
-			if (isset($p['frequency_days'])) {
-				update_post_meta($id, '_bpafb_popup_frequency_days', absint($p['frequency_days']));
-			}
-		}
+		/**
+		 * Lets Blockive Pro save the settings of its own template kinds
+		 * (popup triggers and so on).
+		 *
+		 * @param int      $id
+		 * @param string   $kind
+		 * @param array    $args
+		 */
+		do_action('bpafb/mcp/save_template_settings', $id, $kind, $args);
 	}
 
 	/**
@@ -261,14 +264,19 @@ class Bpafb_Mcp_Templates
 				$out[] = sprintf('The %s template should contain "%s", otherwise the real content is not shown.', $kind, $block);
 			}
 		}
-		if ('header' === $kind && !isset($names['tb-site-logo']) && !isset($names['tb-site-title'])) {
-			$out[] = 'The header has no tb-site-logo or tb-site-title.';
+		$has_any = static function (array $list) use ($names) {
+			foreach ($list as $block) {
+				if (isset($names[$block])) {
+					return true;
+				}
+			}
+			return false;
+		};
+		if ('header' === $kind && !$has_any(['tb-site-logo', 'tb-site-title', 'core/site-logo', 'core/site-title'])) {
+			$out[] = 'The header has no site logo or site title (core/site-logo / core/site-title).';
 		}
-		if ('header' === $kind && !isset($names['menu']) && !isset($names['mega-menu']) && !isset($names['icon-list'])) {
-			$out[] = 'The header has no menu (menu / mega-menu).';
-		}
-		if ('footer' === $kind && !isset($names['tb-copyright'])) {
-			$out[] = 'The footer has no tb-copyright line.';
+		if ('header' === $kind && !$has_any(['menu', 'mega-menu', 'icon-list', 'core/navigation'])) {
+			$out[] = 'The header has no menu (core/navigation).';
 		}
 		return $out;
 	}

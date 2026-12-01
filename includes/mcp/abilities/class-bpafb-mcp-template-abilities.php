@@ -26,7 +26,7 @@ class Bpafb_Mcp_List_Templates_Ability extends Bpafb_Mcp_Content_Ability
 
 	protected function get_description()
 	{
-		return __('Lists Blockive Templates (header, footer, single, archive, search, 404, popup, loop-item, mega-menu-item, section) with their display conditions and status, plus what every kind is for and must contain. Check this before creating a header or footer so you do not make duplicates. Read-only.', 'blockive-premium-addon-for-block');
+		return __('Lists Blockive Templates (header, footer, single) with their settings and status, plus what every kind is for and must contain. Check this before creating a header or footer so you do not make duplicates. Read-only.', 'blockive-premium-addon-for-block');
 	}
 
 	protected function get_input_schema()
@@ -46,7 +46,6 @@ class Bpafb_Mcp_List_Templates_Ability extends Bpafb_Mcp_Content_Ability
 		return [
 			'templates'       => Bpafb_Mcp_Templates::list_templates($kind, isset($input['status']) ? sanitize_key($input['status']) : 'any'),
 			'kinds'           => Bpafb_Mcp_Templates::kinds(),
-			'condition_types' => Bpafb_Mcp_Templates::RULE_TYPES,
 			'note'            => 'Templates only show on the site once published. Header / footer replace the theme\'s own on block and classic themes.',
 		];
 	}
@@ -69,7 +68,7 @@ class Bpafb_Mcp_Create_Template_Ability extends Bpafb_Mcp_Content_Ability
 
 	protected function get_description()
 	{
-		return __('Creates a Blockive Template (draft) of any kind - header, footer, single (post layout), archive, search, 404, popup, loop-item, mega-menu-item, section - with its display conditions, and optionally fills it with "blocks" right away. Conditions: ["entire_site"], ["singular:page"], ["post_type_archive:post"], ["taxonomy_archive:category"], ["search"], ["404"], ["logged_in"], ["user_role:administrator"]. Single templates use post_type (+ ids). Template Builder blocks (tb-site-logo, tb-post-title, tb-post-content, tb-archive-posts, tb-copyright, ...) belong here.', 'blockive-premium-addon-for-block');
+		return __('Creates a Blockive Template (draft) - header, footer (both shown on the entire site) or single (the layout of every post or every page) - and optionally fills it with "blocks" right away. Single templates use post_type "post" or "page". Template Builder blocks (tb-post-title, tb-post-content, tb-featured-image, tb-post-meta, ...) belong in single templates. Headers use core/site-logo (or core/site-title) and core/navigation.', 'blockive-premium-addon-for-block');
 	}
 
 	protected function get_input_schema()
@@ -80,13 +79,8 @@ class Bpafb_Mcp_Create_Template_Ability extends Bpafb_Mcp_Content_Ability
 			'properties' => [
 				'kind'         => ['type' => 'string', 'enum' => array_keys(Bpafb_Mcp_Templates::kinds())],
 				'title'        => ['type' => 'string'],
-				'conditions'   => ['type' => 'array', 'items' => ['type' => ['string', 'object']], 'description' => 'Display conditions (header, footer, archive, search, 404, popup). Default: entire_site for header/footer/popup.'],
-				'post_type'    => ['type' => 'string', 'description' => 'For kind "single": the post type it designs (post, page, product, ...).'],
-				'ids'          => ['type' => 'array', 'items' => ['type' => 'integer'], 'description' => 'For kind "single": only these posts (empty = all of the type).'],
-				'priority'     => ['type' => 'integer', 'description' => 'Lower wins when two templates match equally.'],
-				'width'        => ['type' => 'string', 'enum' => ['full', 'content', 'wide', 'custom'], 'description' => 'Header / footer width.'],
-				'custom_width' => ['type' => 'integer'],
-				'popup'        => ['type' => 'object', 'description' => '{"trigger_type":"page_load|scroll|click|exit_intent|element|inactivity","trigger_value":"5","frequency":"always|session|days","frequency_days":7}'],
+				'post_type'    => ['type' => 'string', 'description' => 'For kind "single": the post type it designs ("post" or "page").'],
+				'priority'     => ['type' => 'integer', 'description' => 'Lower wins when two templates of the same kind are published.'],
 				'blocks'       => ['type' => 'array', 'items' => self::node_schema()],
 				'status'       => ['type' => 'string', 'enum' => ['draft', 'publish'], 'default' => 'draft'],
 				'confirm_publish' => ['type' => 'boolean'],
@@ -111,9 +105,6 @@ class Bpafb_Mcp_Create_Template_Ability extends Bpafb_Mcp_Content_Ability
 		$kinds = Bpafb_Mcp_Templates::kinds();
 		if (!isset($kinds[$kind])) {
 			return $this->bad_request(sprintf('kind must be one of: %s.', implode(', ', array_keys($kinds))));
-		}
-		if ('single' !== $kind && class_exists('Bpafb_Pro_Template_Kinds') && !Bpafb_Pro_Template_Kinds::is_kind_available($kind)) {
-			return $this->bad_request(__('The blocks that place this kind are turned off in Site Tools, Element Manager.', 'blockive-premium-addon-for-block'));
 		}
 		$status = isset($input['status']) ? sanitize_key($input['status']) : 'draft';
 		$gate   = Bpafb_Mcp_Security::check_publish($status, $input);
@@ -149,7 +140,7 @@ class Bpafb_Mcp_Create_Template_Ability extends Bpafb_Mcp_Content_Ability
 		Bpafb_Mcp_Editor_Heal::mark($id);
 
 		if ($existing) {
-			$warnings[] = sprintf('There are already %d %s template(s) (%s). The one with the more specific condition / lower priority wins; unpublish the old one if this replaces it.', count($existing), $kind, implode(', ', wp_list_pluck($existing, 'template_id')));
+			$warnings[] = sprintf('There are already %d %s template(s) (%s). The one with the lower priority wins; unpublish the old one if this replaces it.', count($existing), $kind, implode(', ', wp_list_pluck($existing, 'template_id')));
 		}
 
 		$post   = get_post($id);
@@ -182,7 +173,7 @@ class Bpafb_Mcp_Update_Template_Ability extends Bpafb_Mcp_Content_Ability
 
 	protected function get_description()
 	{
-		return __('Changes a Blockive Template\'s title, display conditions, single-template post type / ids, priority, header/footer width or popup trigger. Content is edited with save-page and the block tools.', 'blockive-premium-addon-for-block');
+		return __('Changes a Blockive Template\'s title, single-template post type or priority. Content is edited with save-page and the block tools.', 'blockive-premium-addon-for-block');
 	}
 
 	protected function get_input_schema()
@@ -193,13 +184,8 @@ class Bpafb_Mcp_Update_Template_Ability extends Bpafb_Mcp_Content_Ability
 			'properties' => [
 				'template_id'  => ['type' => 'integer'],
 				'title'        => ['type' => 'string'],
-				'conditions'   => ['type' => 'array', 'items' => ['type' => ['string', 'object']]],
-				'post_type'    => ['type' => 'string'],
-				'ids'          => ['type' => 'array', 'items' => ['type' => 'integer']],
+				'post_type'    => ['type' => 'string', 'description' => '"post" or "page" (single templates).'],
 				'priority'     => ['type' => 'integer'],
-				'width'        => ['type' => 'string', 'enum' => ['full', 'content', 'wide', 'custom']],
-				'custom_width' => ['type' => 'integer'],
-				'popup'        => ['type' => 'object'],
 			],
 		];
 	}
@@ -259,8 +245,7 @@ class Bpafb_Mcp_Create_Header_Footer_Ability extends Bpafb_Mcp_Content_Ability
 				'button'      => ['type' => 'object', 'description' => '{"text":"Get started","url":"#contact"}'],
 				'about'       => ['type' => 'string', 'description' => 'Footer: one or two sentences about the business.'],
 				'contact'     => ['type' => 'array', 'items' => ['type' => 'string'], 'description' => 'Footer: real phone / email / address lines.'],
-				'colors'      => ['type' => 'object', 'description' => '{"background":"#0f172a","text":"#e2e8f0","accent":"#4f46e5"}'],
-				'conditions'  => ['type' => 'array', 'items' => ['type' => ['string', 'object']]],
+				'colors'      => ['type' => 'object', 'description' => '{"background":"#ffffff","accent":"#4f46e5"}'],
 				'blocks'      => ['type' => 'array', 'items' => self::node_schema(), 'description' => 'Your own content instead of the starter.'],
 			],
 		];
@@ -285,8 +270,7 @@ class Bpafb_Mcp_Create_Header_Footer_Ability extends Bpafb_Mcp_Content_Ability
 	{
 		$type   = $input['type'];
 		$colors = isset($input['colors']) && is_array($input['colors']) ? $input['colors'] : [];
-		$bg     = isset($colors['background']) ? $colors['background'] : ('header' === $type ? '#ffffff' : '#0f172a');
-		$text   = isset($colors['text']) ? $colors['text'] : ('header' === $type ? '#0f172a' : '#cbd5e1');
+		$bg     = isset($colors['background']) ? $colors['background'] : ('header' === $type ? '#ffffff' : '#f1f5f9');
 		$accent = isset($colors['accent']) ? $colors['accent'] : '#4f46e5';
 		$items  = [];
 		foreach ((array) ($input['menu_items'] ?? []) as $i => $item) {
@@ -301,30 +285,41 @@ class Bpafb_Mcp_Create_Header_Footer_Ability extends Bpafb_Mcp_Content_Ability
 
 		if ('header' === $type) {
 			$button = isset($input['button']) && is_array($input['button']) ? $input['button'] : ['text' => __('Contact us', 'blockive-premium-addon-for-block'), 'url' => '#contact'];
-			$logo   = get_theme_mod('custom_logo') ? ['block' => 'tb-site-logo', 'attrs' => ['width' => 140]] : ['block' => 'tb-site-title', 'attrs' => ['tagName' => 'p', 'textColor' => $text]];
+			$logo   = get_theme_mod('custom_logo') ? ['block' => 'core/site-logo', 'attrs' => ['width' => 140]] : ['block' => 'core/site-title', 'attrs' => ['level' => 0]];
+			$links  = [];
+			foreach ($items as $item) {
+				$links[] = ['block' => 'core/navigation-link', 'attrs' => ['label' => $item['title'], 'url' => $item['link'], 'kind' => 'custom']];
+			}
 			return [[
 				'block' => 'container',
 				'attrs' => ['contentWidth' => 'boxed', 'direction' => 'row', 'alignItems' => 'center', 'justifyContent' => 'space-between', 'wrap' => 'wrap', 'gap' => 16, 'bpafbContainerBgColor' => $bg, 'bpafbContainerPaddingTop' => 16, 'bpafbContainerPaddingBottom' => 16, 'bpafbContainerPaddingLeft' => 20, 'bpafbContainerPaddingRight' => 20],
 				'inner' => [
 					$logo,
-					['block' => 'mega-menu', 'attrs' => ['items' => $items, 'itemColor' => $text, 'itemHoverColor' => $accent]],
+					['block' => 'core/navigation', 'attrs' => ['overlayMenu' => 'mobile'], 'inner' => $links],
 					['block' => 'button', 'attrs' => ['text' => sanitize_text_field($button['text'] ?? 'Contact us'), 'url' => esc_url_raw($button['url'] ?? '#contact'), 'bgColor' => $accent, 'textColor' => '#ffffff', 'borderRadius' => 8, 'alignment' => 'right']],
 				],
 			]];
 		}
 
+		$list = static function (array $rows) {
+			$inner = [];
+			foreach ($rows as $row) {
+				$label   = esc_html($row['text']);
+				$inner[] = ['block' => 'core/list-item', 'attrs' => ['content' => '' !== $row['url'] ? '<a href="' . esc_url($row['url']) . '">' . $label . '</a>' : $label]];
+			}
+			return ['block' => 'core/list', 'attrs' => [], 'inner' => $inner];
+		};
 		$links = [];
 		foreach ($items as $item) {
-			$links[] = ['text' => $item['title'], 'icon' => 'fa-solid fa-angle-right', 'url' => $item['link'], 'newTab' => false];
+			$links[] = ['text' => $item['title'], 'url' => $item['link']];
 		}
 		$contact = [];
-		$icons   = ['fa-solid fa-phone', 'fa-solid fa-envelope', 'fa-solid fa-location-dot'];
-		foreach ((array) ($input['contact'] ?? []) as $i => $line) {
+		foreach ((array) ($input['contact'] ?? []) as $line) {
 			$line      = sanitize_text_field($line);
 			$url       = is_email($line) ? 'mailto:' . $line : (preg_match('/^\+?[\d\s()-]{6,}$/', $line) ? 'tel:' . preg_replace('/[^\d+]/', '', $line) : '');
-			$contact[] = ['text' => $line, 'icon' => is_email($line) ? $icons[1] : ('' !== $url ? $icons[0] : $icons[2]), 'url' => $url, 'newTab' => false];
+			$contact[] = ['text' => $line, 'url' => $url];
 		}
-		$column = static function ($title, array $inner) use ($text) {
+		$column = static function ($title, array $inner) {
 			return ['block' => 'container', 'attrs' => ['contentWidth' => 'full', 'direction' => 'column', 'gap' => 12, 'containerWidth' => 31, 'containerWidthUnit' => '%'], 'inner' => array_merge([['block' => 'heading', 'attrs' => ['content' => $title, 'level' => 4, 'bpafbContainerMarginBottom' => 4]]], $inner)];
 		};
 		return [[
@@ -333,11 +328,11 @@ class Bpafb_Mcp_Create_Header_Footer_Ability extends Bpafb_Mcp_Content_Ability
 			'inner' => [
 				['block' => 'container', 'attrs' => ['contentWidth' => 'full', 'direction' => 'row', 'wrap' => 'wrap', 'gap' => 32, 'justifyContent' => 'space-between', 'directionMobile' => 'column'], 'inner' => [
 					$column(get_bloginfo('name'), [['block' => 'core/paragraph', 'attrs' => ['content' => esc_html($input['about'] ?? get_bloginfo('description'))]], ['block' => 'social-icons', 'attrs' => ['alignment' => 'left']]]),
-					$column(__('Links', 'blockive-premium-addon-for-block'), [['block' => 'icon-list', 'attrs' => ['items' => $links ?: [['text' => 'Home', 'icon' => 'fa-solid fa-angle-right', 'url' => '/', 'newTab' => false]], 'textColor' => $text, 'iconColor' => $accent]]]),
-					$column(__('Contact', 'blockive-premium-addon-for-block'), [['block' => 'icon-list', 'attrs' => ['items' => $contact ?: [['text' => get_option('admin_email'), 'icon' => 'fa-solid fa-envelope', 'url' => 'mailto:' . get_option('admin_email'), 'newTab' => false]], 'textColor' => $text, 'iconColor' => $accent]]]),
+					$column(__('Links', 'blockive-premium-addon-for-block'), [$list($links ?: [['text' => 'Home', 'url' => home_url('/')]])]),
+					$column(__('Contact', 'blockive-premium-addon-for-block'), [$list($contact ?: [['text' => get_option('admin_email'), 'url' => 'mailto:' . get_option('admin_email')]])]),
 				]],
 				['block' => 'core/separator', 'attrs' => []],
-				['block' => 'tb-copyright', 'attrs' => ['content' => '© {year} {site_title}. ' . __('All rights reserved.', 'blockive-premium-addon-for-block'), 'textAlign' => 'center', 'textColor' => $text]],
+				['block' => 'core/paragraph', 'attrs' => ['content' => '© ' . gmdate('Y') . ' ' . esc_html(get_bloginfo('name')) . '. ' . esc_html__('All rights reserved.', 'blockive-premium-addon-for-block'), 'align' => 'center']],
 			],
 		]];
 	}
@@ -348,7 +343,7 @@ class Bpafb_Mcp_Create_Header_Footer_Ability extends Bpafb_Mcp_Content_Ability
 		$args = [
 			'kind'       => $type,
 			'title'      => !empty($input['title']) ? $input['title'] : ('header' === $type ? __('Site Header', 'blockive-premium-addon-for-block') : __('Site Footer', 'blockive-premium-addon-for-block')),
-			'conditions' => isset($input['conditions']) ? $input['conditions'] : ['entire_site'],
+			'conditions' => ['entire_site'],
 			'status'     => 'draft',
 		];
 		if (!empty($input['blocks'])) {
