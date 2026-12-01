@@ -98,6 +98,7 @@ final class Bpafb_Mcp_Loader
 	{
 		$files = [
 			'class-bpafb-mcp-security.php',
+			'class-bpafb-mcp-cache.php',
 			'class-bpafb-mcp-oauth.php',
 			'class-bpafb-mcp-ability.php',
 			'class-bpafb-mcp-block-catalog.php',

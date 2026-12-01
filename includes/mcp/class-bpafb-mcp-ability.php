@@ -271,6 +271,11 @@ abstract class Bpafb_Mcp_Ability
 
 		if ($is_mutating) {
 			Bpafb_Mcp_Security::audit($this->get_id(), $input, $result);
+
+			$cleared = Bpafb_Mcp_Cache::after_change($input, $result);
+			if ($cleared && is_array($result)) {
+				$result['cache_cleared'] = $cleared;
+			}
 		}
 
 		return $result;
