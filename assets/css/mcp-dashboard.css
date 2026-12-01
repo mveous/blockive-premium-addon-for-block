@@ -246,6 +246,8 @@ div[class*="notice-"] {
 .bpafb-mcp-connect-guide a { font-weight: 600; }
 .bpafb-mcp-connect-guide, .bpafb-mcp-connect-note { line-height: 1.6; }
 .bpafb-mcp-connect-note { margin: 12px 0 18px; color: var(--bpafb-mcp-muted); }
+.bpafb-mcp-connect-pro { border-style: dashed; background: transparent; }
+.bpafb-mcp-connect-pro p { margin: 0 0 12px; color: var(--bpafb-mcp-muted); }
 .bpafb-mcp-site-form {
 	display: grid;
 	gap: 12px;

@@ -717,7 +717,7 @@ class Bpafb_Mcp_Admin_Page {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function get_clients() {
-		return array(
+		$clients = array(
 			'claude-code'    => array(
 				'label'       => __( 'Claude Code', 'blockive-premium-addon-for-block' ),
 				'icon'        => 'dashicons-terminal',
@@ -742,6 +742,42 @@ class Bpafb_Mcp_Admin_Page {
 				),
 			),
 		);
+
+		/**
+		 * Desktop and terminal AI apps the setup wizard knows. The free
+		 * plugin ships Claude Code and Claude Desktop; Blockive Pro adds
+		 * more. Each entry uses format "json" or "claude-desktop".
+		 *
+		 * @param array $clients
+		 */
+		return (array) apply_filters( 'bpafb/mcp/clients', $clients );
+	}
+
+	/**
+	 * Web AI assistants shown on the Connect tab. They log in with OAuth,
+	 * so each one must also be allowed in Bpafb_Mcp_OAuth::allowed_redirect_hosts().
+	 * The free plugin ships Claude; Blockive Pro adds ChatGPT and others.
+	 *
+	 * @return array<string, array{label:string, steps:string[], guide_url:string, guide_label:string}>
+	 */
+	public static function get_providers() {
+		$providers = array(
+			'claude' => array(
+				'label'       => __( 'Claude', 'blockive-premium-addon-for-block' ),
+				'steps'       => array(
+					__( 'Open Customize, then Connectors. Choose Add and select the custom web connector option.', 'blockive-premium-addon-for-block' ),
+					__( 'Name it Blockive MCP and paste the server URL.', 'blockive-premium-addon-for-block' ),
+					__( 'Choose Sign in now and Register automatically when asked for OAuth settings. Add the connector and approve access in WordPress.', 'blockive-premium-addon-for-block' ),
+				),
+				'guide_url'   => 'https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp',
+				'guide_label' => __( 'Claude setup guide', 'blockive-premium-addon-for-block' ),
+			),
+		);
+
+		/**
+		 * @param array $providers
+		 */
+		return (array) apply_filters( 'bpafb/mcp/providers', $providers );
 	}
 
 	/**
@@ -863,7 +899,7 @@ class Bpafb_Mcp_Admin_Page {
 		if ( '' === $token ) {
 			?>
 			<p class="bpafb-mcp-connect-help">
-				<?php esc_html_e( 'Use the Connect tab to set up Claude or ChatGPT with OAuth.', 'blockive-premium-addon-for-block' ); ?>
+				<?php esc_html_e( 'Use the Connect tab to set up Claude with OAuth.', 'blockive-premium-addon-for-block' ); ?>
 			</p>
 			<?php
 			return;
@@ -966,7 +1002,7 @@ class Bpafb_Mcp_Admin_Page {
 			<header class="bpafb-mcp-kit-header">
 				<div class="bpafb-mcp-kit-header-text">
 					<h1><?php esc_html_e( 'Blockive MCP', 'blockive-premium-addon-for-block' ); ?></h1>
-					<p><?php esc_html_e( 'Connect ChatGPT or Claude to build and edit block editor pages with Blockive blocks and templates', 'blockive-premium-addon-for-block' ); ?></p>
+					<p><?php esc_html_e( 'Connect Claude to build and edit block editor pages with Blockive blocks and templates', 'blockive-premium-addon-for-block' ); ?></p>
 				</div>
 			</header>
 
@@ -1005,32 +1041,34 @@ class Bpafb_Mcp_Admin_Page {
 							</div>
 						</div>
 
-						<p class="bpafb-mcp-connect-note"><?php esc_html_e( 'Enable the MCP server in Server Control. Both assistants need a publicly reachable HTTPS URL. Paste the URL into your assistant, then sign in to WordPress and approve access.', 'blockive-premium-addon-for-block' ); ?></p>
+						<p class="bpafb-mcp-connect-note"><?php esc_html_e( 'Enable the MCP server in Server Control. Web assistants need a publicly reachable HTTPS URL. Paste the URL into your assistant, then sign in to WordPress and approve access.', 'blockive-premium-addon-for-block' ); ?></p>
 
 						<div class="bpafb-mcp-connect-grid">
-							<section class="bpafb-mcp-connect-guide">
-								<h3><?php esc_html_e( 'Claude', 'blockive-premium-addon-for-block' ); ?></h3>
-								<ol>
-									<li><?php esc_html_e( 'Open Customize, then Connectors. Choose Add and select the custom web connector option.', 'blockive-premium-addon-for-block' ); ?></li>
-									<li><?php esc_html_e( 'Name it Blockive MCP and paste the server URL.', 'blockive-premium-addon-for-block' ); ?></li>
-									<li><?php esc_html_e( 'Choose Sign in now and Register automatically when asked for OAuth settings. Add the connector and approve access in WordPress.', 'blockive-premium-addon-for-block' ); ?></li>
-								</ol>
-								<a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Claude setup guide', 'blockive-premium-addon-for-block' ); ?></a>
-							</section>
+							<?php foreach ( self::get_providers() as $provider ) : ?>
+								<section class="bpafb-mcp-connect-guide">
+									<h3><?php echo esc_html( $provider['label'] ); ?></h3>
+									<ol>
+										<?php foreach ( (array) $provider['steps'] as $step ) : ?>
+											<li><?php echo esc_html( $step ); ?></li>
+										<?php endforeach; ?>
+									</ol>
+									<?php if ( ! empty( $provider['guide_url'] ) ) : ?>
+										<a href="<?php echo esc_url( $provider['guide_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $provider['guide_label'] ); ?></a>
+									<?php endif; ?>
+								</section>
+							<?php endforeach; ?>
 
-							<section class="bpafb-mcp-connect-guide">
-								<h3><?php esc_html_e( 'ChatGPT', 'blockive-premium-addon-for-block' ); ?></h3>
-								<ol>
-									<li><?php esc_html_e( 'On ChatGPT web, open Plugins, select the plus button, and choose Add custom MCP server.', 'blockive-premium-addon-for-block' ); ?></li>
-									<li><?php esc_html_e( 'Name it Blockive MCP and paste the server URL.', 'blockive-premium-addon-for-block' ); ?></li>
-									<li><?php esc_html_e( 'Choose OAuth with dynamic client registration. Connect and approve access in WordPress when prompted.', 'blockive-premium-addon-for-block' ); ?></li>
-								</ol>
-								<a href="https://developers.openai.com/api/docs/guides/custom-mcp-server" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'ChatGPT setup guide', 'blockive-premium-addon-for-block' ); ?></a>
-							</section>
+							<?php if ( ! defined( 'BPAFB_PRO_ACTIVE' ) ) : ?>
+								<section class="bpafb-mcp-connect-guide bpafb-mcp-connect-pro">
+									<h3><?php esc_html_e( 'More assistants', 'blockive-premium-addon-for-block' ); ?></h3>
+									<p><?php esc_html_e( 'Blockive Pro also connects ChatGPT, with more AI assistants coming.', 'blockive-premium-addon-for-block' ); ?></p>
+									<a href="<?php echo esc_url( 'https://mveous.com/products/blockive-premium-addon-for-block-pro/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get Blockive Pro', 'blockive-premium-addon-for-block' ); ?></a>
+								</section>
+							<?php endif; ?>
 						</div>
 
 						<?php if ( 'https' !== wp_parse_url( $endpoint, PHP_URL_SCHEME ) ) : ?>
-							<p class="bpafb-mcp-connect-note"><?php esc_html_e( 'This server URL uses HTTP. Use a public HTTPS address before connecting Claude or ChatGPT.', 'blockive-premium-addon-for-block' ); ?></p>
+							<p class="bpafb-mcp-connect-note"><?php esc_html_e( 'This server URL uses HTTP. Use a public HTTPS address before connecting Claude on the web.', 'blockive-premium-addon-for-block' ); ?></p>
 						<?php endif; ?>
 						<?php if ( ! get_option( 'permalink_structure' ) ) : ?>
 							<p class="bpafb-mcp-connect-note"><?php esc_html_e( 'In WordPress Settings, open Permalinks and select Post name to enable OAuth discovery.', 'blockive-premium-addon-for-block' ); ?></p>
