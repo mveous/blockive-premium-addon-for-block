@@ -171,6 +171,7 @@ class Bpafb_Mcp_Module
 				new Bpafb_Mcp_Import_Image_Ability(),
 				new Bpafb_Mcp_Save_Menu_Ability(),
 				new Bpafb_Mcp_Share_Preview_Ability(),
+				new Bpafb_Mcp_Set_Seo_Ability(),
 			]);
 		}
 

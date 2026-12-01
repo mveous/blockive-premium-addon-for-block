@@ -122,6 +122,7 @@ final class Bpafb_Mcp_Loader
 			'abilities/class-bpafb-mcp-post-abilities.php',
 			'abilities/class-bpafb-mcp-menu-abilities.php',
 			'abilities/class-bpafb-mcp-share-abilities.php',
+			'abilities/class-bpafb-mcp-seo-abilities.php',
 			'abilities/class-bpafb-mcp-integration-abilities.php',
 			'abilities/class-bpafb-mcp-design-abilities.php',
 			'abilities/class-bpafb-mcp-prompt-abilities.php',
