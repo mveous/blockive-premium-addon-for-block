@@ -140,10 +140,6 @@ class Bpafb_Mcp_Module
 			new Bpafb_Mcp_Convert_Html_Ability(),
 			new Bpafb_Mcp_Get_Integration_Options_Ability(),
 			new Bpafb_Mcp_List_Forms_Ability(),
-			// Other sites.
-			new Bpafb_Mcp_List_Remote_Sites_Ability(),
-			new Bpafb_Mcp_Test_Remote_Site_Ability(),
-			new Bpafb_Mcp_Remote_List_Content_Ability(),
 		];
 
 		if (static::are_mutations_enabled()) {
@@ -173,7 +169,6 @@ class Bpafb_Mcp_Module
 				new Bpafb_Mcp_Assign_Terms_Ability(),
 				new Bpafb_Mcp_Set_Featured_Image_Ability(),
 				new Bpafb_Mcp_Import_Image_Ability(),
-				new Bpafb_Mcp_Remote_Create_Draft_Ability(),
 			]);
 		}
 

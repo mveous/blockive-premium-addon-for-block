@@ -46,7 +46,6 @@ final class Bpafb_Mcp_Loader
 		new Bpafb_Mcp_Module();
 		new Bpafb_Mcp_Admin_Page();
 		new Bpafb_Mcp_OAuth();
-		new Bpafb_Mcp_Admin_Tools();
 		Bpafb_Mcp_Editor_Heal::init();
 	}
 
@@ -110,7 +109,6 @@ final class Bpafb_Mcp_Loader
 			'class-bpafb-mcp-site-planner.php',
 			'class-bpafb-mcp-integrations.php',
 			'class-bpafb-mcp-html-converter.php',
-			'class-bpafb-mcp-remote-sites.php',
 			'class-bpafb-mcp-editor-heal.php',
 			'abilities/class-bpafb-mcp-block-abilities.php',
 			'abilities/class-bpafb-mcp-guide-abilities.php',
@@ -121,11 +119,9 @@ final class Bpafb_Mcp_Loader
 			'abilities/class-bpafb-mcp-post-abilities.php',
 			'abilities/class-bpafb-mcp-integration-abilities.php',
 			'abilities/class-bpafb-mcp-design-abilities.php',
-			'abilities/class-bpafb-mcp-remote-abilities.php',
 			'abilities/class-bpafb-mcp-prompt-abilities.php',
 			'class-bpafb-mcp-module.php',
 			'class-bpafb-mcp-admin-page.php',
-			'class-bpafb-mcp-admin-tools.php',
 			'class-bpafb-mcp-connect-files.php',
 		];
 
