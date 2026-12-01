@@ -2129,6 +2129,455 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'style' => 'file:./index.css'
 	),
+	'container' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'blockive-premium-addon-for-block/container',
+		'version' => '1.0.0',
+		'title' => 'Container',
+		'category' => 'bpafb-widgets',
+		'icon' => 'layout',
+		'description' => 'A flexbox container that lays out any nested blocks - direction, wrap, gap, and alignment, all responsive.',
+		'keywords' => array(
+			'container',
+			'flex',
+			'flexbox',
+			'row',
+			'column',
+			'wrapper',
+			'group',
+			'section'
+		),
+		'textdomain' => 'blockive-premium-addon-for-block',
+		'example' => array(
+			
+		),
+		'attributes' => array(
+			'variationSelected' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'contentWidth' => array(
+				'type' => 'string',
+				'default' => 'boxed'
+			),
+			'boxedWidth' => array(
+				'type' => 'number',
+				'default' => 1200
+			),
+			'boxedWidthTablet' => array(
+				'type' => 'number'
+			),
+			'boxedWidthMobile' => array(
+				'type' => 'number'
+			),
+			'boxedWidthUnit' => array(
+				'type' => 'string',
+				'default' => 'px'
+			),
+			'minHeight' => array(
+				'type' => 'number'
+			),
+			'minHeightTablet' => array(
+				'type' => 'number'
+			),
+			'minHeightMobile' => array(
+				'type' => 'number'
+			),
+			'minHeightUnit' => array(
+				'type' => 'string',
+				'default' => 'px'
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div'
+			),
+			'overflow' => array(
+				'type' => 'string',
+				'default' => 'visible'
+			),
+			'equalHeight' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'direction' => array(
+				'type' => 'string',
+				'default' => 'row'
+			),
+			'directionTablet' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'directionMobile' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'wrap' => array(
+				'type' => 'string',
+				'default' => 'nowrap'
+			),
+			'wrapTablet' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'wrapMobile' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'justifyContent' => array(
+				'type' => 'string',
+				'default' => 'flex-start'
+			),
+			'justifyContentTablet' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'justifyContentMobile' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'alignItems' => array(
+				'type' => 'string',
+				'default' => 'stretch'
+			),
+			'alignItemsTablet' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'alignItemsMobile' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'gap' => array(
+				'type' => 'number',
+				'default' => 16
+			),
+			'gapTablet' => array(
+				'type' => 'number'
+			),
+			'gapMobile' => array(
+				'type' => 'number'
+			),
+			'rowGap' => array(
+				'type' => 'number',
+				'default' => 16
+			),
+			'rowGapTablet' => array(
+				'type' => 'number'
+			),
+			'rowGapMobile' => array(
+				'type' => 'number'
+			),
+			'columnGap' => array(
+				'type' => 'number',
+				'default' => 16
+			),
+			'columnGapTablet' => array(
+				'type' => 'number'
+			),
+			'columnGapMobile' => array(
+				'type' => 'number'
+			),
+			'gapLinked' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'gapUnit' => array(
+				'type' => 'string',
+				'default' => 'px'
+			),
+			'containerWidth' => array(
+				'type' => 'number'
+			),
+			'containerWidthTablet' => array(
+				'type' => 'number'
+			),
+			'containerWidthMobile' => array(
+				'type' => 'number'
+			),
+			'containerWidthUnit' => array(
+				'type' => 'string',
+				'default' => '%'
+			),
+			'bpafbUid' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbDisplay' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbOverflow' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbPosition' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbContainerWidth' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerWidthUnit' => array(
+				'type' => 'string',
+				'default' => 'px'
+			),
+			'bpafbContainerPaddingUnit' => array(
+				'type' => 'string',
+				'default' => 'px'
+			),
+			'bpafbContainerMarginUnit' => array(
+				'type' => 'string',
+				'default' => 'px'
+			),
+			'bpafbContainerHeightUnit' => array(
+				'type' => 'string',
+				'default' => 'px'
+			),
+			'bpafbContainerMinHeight' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMaxHeight' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerBgType' => array(
+				'type' => 'string',
+				'default' => 'color'
+			),
+			'bpafbContainerBgColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbContainerBgGradient' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbContainerBgImageUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbContainerBgImageId' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'bpafbContainerBgImageSize' => array(
+				'type' => 'string',
+				'default' => 'cover'
+			),
+			'bpafbContainerOverlayColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbContainerBorderStyle' => array(
+				'type' => 'string',
+				'default' => 'none'
+			),
+			'bpafbContainerBorderWidth' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerBorderRadius' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerBorderWidthUnit' => array(
+				'type' => 'string',
+				'default' => 'px'
+			),
+			'bpafbContainerBorderRadiusUnit' => array(
+				'type' => 'string',
+				'default' => 'px'
+			),
+			'bpafbContainerBorderColor' => array(
+				'type' => 'string',
+				'default' => '#000000'
+			),
+			'bpafbContainerBoxShadow' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'bpafbContainerShadowColor' => array(
+				'type' => 'string',
+				'default' => 'rgba(0,0,0,0.15)'
+			),
+			'bpafbContainerShadowBlur' => array(
+				'type' => 'number',
+				'default' => 15
+			),
+			'bpafbContainerShadowSpread' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'bpafbContainerHoverBoxShadow' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'bpafbContainerHoverShadowColor' => array(
+				'type' => 'string',
+				'default' => 'rgba(0,0,0,0.15)'
+			),
+			'bpafbContainerHoverShadowBlur' => array(
+				'type' => 'number',
+				'default' => 15
+			),
+			'bpafbContainerHoverShadowSpread' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'bpafbHideDesktop' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'bpafbHideTablet' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'bpafbHideMobile' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'bpafbAnimationType' => array(
+				'type' => 'string',
+				'default' => 'none'
+			),
+			'bpafbAnimationDuration' => array(
+				'type' => 'number',
+				'default' => 800
+			),
+			'bpafbAnimationDelay' => array(
+				'type' => 'number',
+				'default' => 100
+			),
+			'bpafbAnimationEasing' => array(
+				'type' => 'string',
+				'default' => 'ease'
+			),
+			'bpafbTransformRotate' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'bpafbTransformScale' => array(
+				'type' => 'number',
+				'default' => 100
+			),
+			'bpafbTransformTranslateX' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'bpafbTransformTranslateY' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'bpafbTransformTranslateUnit' => array(
+				'type' => 'string',
+				'default' => 'px'
+			),
+			'bpafbHoverAnimation' => array(
+				'type' => 'string',
+				'default' => 'none'
+			),
+			'bpafbFloatingEffect' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'bpafbZIndex' => array(
+				'type' => 'number'
+			),
+			'bpafbHtmlId' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbHtmlClasses' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbCustomCss' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbContainerAlign' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bpafbContainerPaddingTop' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginTop' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingRight' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginRight' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingBottom' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginBottom' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingLeft' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginLeft' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingTopTablet' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginTopTablet' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingRightTablet' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginRightTablet' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingBottomTablet' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginBottomTablet' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingLeftTablet' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginLeftTablet' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingTopMobile' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginTopMobile' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingRightMobile' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginRightMobile' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingBottomMobile' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginBottomMobile' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerPaddingLeftMobile' => array(
+				'type' => 'number'
+			),
+			'bpafbContainerMarginLeftMobile' => array(
+				'type' => 'number'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true
+		),
+		'render' => 'file:./render.php',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css'
+	),
 	'countdown-timer' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,

@@ -1,0 +1,447 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blockive-premium-addon-for-block/container",
+  "version": "1.0.0",
+  "title": "Container",
+  "category": "bpafb-widgets",
+  "icon": "layout",
+  "description": "A flexbox container that lays out any nested blocks - direction, wrap, gap, and alignment, all responsive.",
+  "keywords": [
+    "container",
+    "flex",
+    "flexbox",
+    "row",
+    "column",
+    "wrapper",
+    "group",
+    "section"
+  ],
+  "textdomain": "blockive-premium-addon-for-block",
+  "example": {},
+  "attributes": {
+    "variationSelected": {
+      "type": "boolean",
+      "default": false
+    },
+    "contentWidth": {
+      "type": "string",
+      "default": "boxed"
+    },
+    "boxedWidth": {
+      "type": "number",
+      "default": 1200
+    },
+    "boxedWidthTablet": {
+      "type": "number"
+    },
+    "boxedWidthMobile": {
+      "type": "number"
+    },
+    "boxedWidthUnit": {
+      "type": "string",
+      "default": "px"
+    },
+    "minHeight": {
+      "type": "number"
+    },
+    "minHeightTablet": {
+      "type": "number"
+    },
+    "minHeightMobile": {
+      "type": "number"
+    },
+    "minHeightUnit": {
+      "type": "string",
+      "default": "px"
+    },
+    "tagName": {
+      "type": "string",
+      "default": "div"
+    },
+    "overflow": {
+      "type": "string",
+      "default": "visible"
+    },
+    "equalHeight": {
+      "type": "boolean",
+      "default": false
+    },
+    "direction": {
+      "type": "string",
+      "default": "row"
+    },
+    "directionTablet": {
+      "type": "string",
+      "default": ""
+    },
+    "directionMobile": {
+      "type": "string",
+      "default": ""
+    },
+    "wrap": {
+      "type": "string",
+      "default": "nowrap"
+    },
+    "wrapTablet": {
+      "type": "string",
+      "default": ""
+    },
+    "wrapMobile": {
+      "type": "string",
+      "default": ""
+    },
+    "justifyContent": {
+      "type": "string",
+      "default": "flex-start"
+    },
+    "justifyContentTablet": {
+      "type": "string",
+      "default": ""
+    },
+    "justifyContentMobile": {
+      "type": "string",
+      "default": ""
+    },
+    "alignItems": {
+      "type": "string",
+      "default": "stretch"
+    },
+    "alignItemsTablet": {
+      "type": "string",
+      "default": ""
+    },
+    "alignItemsMobile": {
+      "type": "string",
+      "default": ""
+    },
+    "gap": {
+      "type": "number",
+      "default": 16
+    },
+    "gapTablet": {
+      "type": "number"
+    },
+    "gapMobile": {
+      "type": "number"
+    },
+    "rowGap": {
+      "type": "number",
+      "default": 16
+    },
+    "rowGapTablet": {
+      "type": "number"
+    },
+    "rowGapMobile": {
+      "type": "number"
+    },
+    "columnGap": {
+      "type": "number",
+      "default": 16
+    },
+    "columnGapTablet": {
+      "type": "number"
+    },
+    "columnGapMobile": {
+      "type": "number"
+    },
+    "gapLinked": {
+      "type": "boolean",
+      "default": true
+    },
+    "gapUnit": {
+      "type": "string",
+      "default": "px"
+    },
+    "containerWidth": {
+      "type": "number"
+    },
+    "containerWidthTablet": {
+      "type": "number"
+    },
+    "containerWidthMobile": {
+      "type": "number"
+    },
+    "containerWidthUnit": {
+      "type": "string",
+      "default": "%"
+    },
+    "bpafbUid": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbDisplay": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbOverflow": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbPosition": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbContainerWidth": {
+      "type": "number"
+    },
+    "bpafbContainerWidthUnit": {
+      "type": "string",
+      "default": "px"
+    },
+    "bpafbContainerPaddingUnit": {
+      "type": "string",
+      "default": "px"
+    },
+    "bpafbContainerMarginUnit": {
+      "type": "string",
+      "default": "px"
+    },
+    "bpafbContainerHeightUnit": {
+      "type": "string",
+      "default": "px"
+    },
+    "bpafbContainerMinHeight": {
+      "type": "number"
+    },
+    "bpafbContainerMaxHeight": {
+      "type": "number"
+    },
+    "bpafbContainerBgType": {
+      "type": "string",
+      "default": "color"
+    },
+    "bpafbContainerBgColor": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbContainerBgGradient": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbContainerBgImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbContainerBgImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "bpafbContainerBgImageSize": {
+      "type": "string",
+      "default": "cover"
+    },
+    "bpafbContainerOverlayColor": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbContainerBorderStyle": {
+      "type": "string",
+      "default": "none"
+    },
+    "bpafbContainerBorderWidth": {
+      "type": "number"
+    },
+    "bpafbContainerBorderRadius": {
+      "type": "number"
+    },
+    "bpafbContainerBorderWidthUnit": {
+      "type": "string",
+      "default": "px"
+    },
+    "bpafbContainerBorderRadiusUnit": {
+      "type": "string",
+      "default": "px"
+    },
+    "bpafbContainerBorderColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "bpafbContainerBoxShadow": {
+      "type": "boolean",
+      "default": false
+    },
+    "bpafbContainerShadowColor": {
+      "type": "string",
+      "default": "rgba(0,0,0,0.15)"
+    },
+    "bpafbContainerShadowBlur": {
+      "type": "number",
+      "default": 15
+    },
+    "bpafbContainerShadowSpread": {
+      "type": "number",
+      "default": 0
+    },
+    "bpafbContainerHoverBoxShadow": {
+      "type": "boolean",
+      "default": false
+    },
+    "bpafbContainerHoverShadowColor": {
+      "type": "string",
+      "default": "rgba(0,0,0,0.15)"
+    },
+    "bpafbContainerHoverShadowBlur": {
+      "type": "number",
+      "default": 15
+    },
+    "bpafbContainerHoverShadowSpread": {
+      "type": "number",
+      "default": 0
+    },
+    "bpafbHideDesktop": {
+      "type": "boolean",
+      "default": false
+    },
+    "bpafbHideTablet": {
+      "type": "boolean",
+      "default": false
+    },
+    "bpafbHideMobile": {
+      "type": "boolean",
+      "default": false
+    },
+    "bpafbAnimationType": {
+      "type": "string",
+      "default": "none"
+    },
+    "bpafbAnimationDuration": {
+      "type": "number",
+      "default": 800
+    },
+    "bpafbAnimationDelay": {
+      "type": "number",
+      "default": 100
+    },
+    "bpafbAnimationEasing": {
+      "type": "string",
+      "default": "ease"
+    },
+    "bpafbTransformRotate": {
+      "type": "number",
+      "default": 0
+    },
+    "bpafbTransformScale": {
+      "type": "number",
+      "default": 100
+    },
+    "bpafbTransformTranslateX": {
+      "type": "number",
+      "default": 0
+    },
+    "bpafbTransformTranslateY": {
+      "type": "number",
+      "default": 0
+    },
+    "bpafbTransformTranslateUnit": {
+      "type": "string",
+      "default": "px"
+    },
+    "bpafbHoverAnimation": {
+      "type": "string",
+      "default": "none"
+    },
+    "bpafbFloatingEffect": {
+      "type": "boolean",
+      "default": false
+    },
+    "bpafbZIndex": {
+      "type": "number"
+    },
+    "bpafbHtmlId": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbHtmlClasses": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbCustomCss": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbContainerAlign": {
+      "type": "string",
+      "default": ""
+    },
+    "bpafbContainerPaddingTop": {
+      "type": "number"
+    },
+    "bpafbContainerMarginTop": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingRight": {
+      "type": "number"
+    },
+    "bpafbContainerMarginRight": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingBottom": {
+      "type": "number"
+    },
+    "bpafbContainerMarginBottom": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingLeft": {
+      "type": "number"
+    },
+    "bpafbContainerMarginLeft": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingTopTablet": {
+      "type": "number"
+    },
+    "bpafbContainerMarginTopTablet": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingRightTablet": {
+      "type": "number"
+    },
+    "bpafbContainerMarginRightTablet": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingBottomTablet": {
+      "type": "number"
+    },
+    "bpafbContainerMarginBottomTablet": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingLeftTablet": {
+      "type": "number"
+    },
+    "bpafbContainerMarginLeftTablet": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingTopMobile": {
+      "type": "number"
+    },
+    "bpafbContainerMarginTopMobile": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingRightMobile": {
+      "type": "number"
+    },
+    "bpafbContainerMarginRightMobile": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingBottomMobile": {
+      "type": "number"
+    },
+    "bpafbContainerMarginBottomMobile": {
+      "type": "number"
+    },
+    "bpafbContainerPaddingLeftMobile": {
+      "type": "number"
+    },
+    "bpafbContainerMarginLeftMobile": {
+      "type": "number"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
+}
