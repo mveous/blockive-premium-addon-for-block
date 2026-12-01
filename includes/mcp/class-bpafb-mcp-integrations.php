@@ -18,12 +18,23 @@ class Bpafb_Mcp_Integrations
 	 * ------------------------------------------------------------------ */
 
 	/**
+	 * @return bool Whether the Blockive Form block (Blockive Pro) is on this site.
+	 */
+	public static function has_form_block()
+	{
+		return WP_Block_Type_Registry::get_instance()->is_registered(Bpafb_Mcp_Block_Catalog::NS . 'form');
+	}
+
+	/**
 	 * @return array[] id => label, slug, active, can_create, shortcode
 	 */
 	public static function form_plugins()
 	{
-		return [
-			'blockive'   => ['label' => 'Blockive Form block (built in)', 'slug' => '', 'active' => class_exists('Bpafb_Pro_Forms'), 'can_create' => true, 'shortcode' => ''],
+		$plugins = [];
+		if (self::has_form_block()) {
+			$plugins['blockive'] = ['label' => 'Blockive Form block (built in)', 'slug' => '', 'active' => true, 'can_create' => true, 'shortcode' => ''];
+		}
+		return $plugins + [
 			'cf7'        => ['label' => 'Contact Form 7', 'slug' => 'contact-form-7', 'active' => class_exists('WPCF7_ContactForm'), 'can_create' => true, 'shortcode' => '[contact-form-7 id="%d"]'],
 			'mveous'     => ['label' => 'Mveous Contact Form', 'slug' => 'mveous-contact-form', 'active' => class_exists('Mveous_CF_Form'), 'can_create' => class_exists('Mveous_CF_Form') && method_exists('Mveous_CF_Form', 'create'), 'shortcode' => '[mveous_contact_form id="%d"]'],
 			'wpforms'    => ['label' => 'WPForms', 'slug' => 'wpforms-lite', 'active' => function_exists('wpforms'), 'can_create' => false, 'shortcode' => '[wpforms id="%d"]'],
@@ -322,13 +333,16 @@ class Bpafb_Mcp_Integrations
 
 		if ('contact_form' === $need || 'form' === $need) {
 			$plugins = self::form_plugin_status();
+			$builtin = self::has_form_block();
 			return [
 				'need'           => 'contact_form',
-				'recommended'    => 'blockive',
+				'recommended'    => $builtin ? 'blockive' : 'cf7',
 				'installed'      => array_values(wp_list_filter($plugins, ['status' => 'active'])),
 				'others'         => array_values(wp_list_filter($plugins, ['status' => 'active'], 'NOT')),
 				'existing_forms' => self::list_forms(),
-				'question'       => 'Blockive has its own form block that emails you and saves every message in WordPress, so no extra plugin is needed. Should I use it? Which fields do you want, and which email address should receive the messages?',
+				'question'       => $builtin
+					? 'Blockive has its own form block that emails you and saves every message in WordPress, so no extra plugin is needed. Should I use it? Which fields do you want, and which email address should receive the messages?'
+					: 'I can build the form with Contact Form 7 (free; install and activate it first if it is missing). Which fields do you want, and which email address should receive the messages?',
 			];
 		}
 

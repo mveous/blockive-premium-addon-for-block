@@ -26,7 +26,7 @@ class Bpafb_Mcp_Get_Integration_Options_Ability extends Bpafb_Mcp_Ability
 
 	protected function get_description()
 	{
-		return __('For one need (contact_form, newsletter, booking, shop, seo, analytics, email_delivery, cache, security) returns what is already on the site, what is built into Blockive (the Form block needs no plugin), and the exact question to ask the user. ASK THE USER before choosing a plugin, form or email address. Read-only.', 'blockive-premium-addon-for-block');
+		return __('For one need (contact_form, newsletter, booking, shop, seo, analytics, email_delivery, cache, security) returns what is already on the site, what is built into Blockive, and the exact question to ask the user. ASK THE USER before choosing a plugin, form or email address. Read-only.', 'blockive-premium-addon-for-block');
 	}
 
 	protected function get_input_schema()
@@ -61,7 +61,7 @@ class Bpafb_Mcp_List_Forms_Ability extends Bpafb_Mcp_Ability
 
 	protected function get_description()
 	{
-		return __('Forms that already exist: Blockive Form blocks on any page (with the page they are on and where they email), and forms of active form plugins (with shortcodes). Read-only.', 'blockive-premium-addon-for-block');
+		return __('Forms that already exist: forms of active form plugins (with shortcodes) and, with Blockive Pro, Blockive Form blocks on any page. Read-only.', 'blockive-premium-addon-for-block');
 	}
 
 	protected function get_input_schema()
@@ -92,7 +92,18 @@ class Bpafb_Mcp_Create_Form_Ability extends Bpafb_Mcp_Element_Ability
 
 	protected function get_description()
 	{
-		return __('Creates a working form. plugin "blockive" (recommended, no extra plugin): builds a Blockive Form block - pass post_id (+ parent_id / before / after) to place it right away, or omit post_id to get the block node back. plugin "cf7" or "mveous": creates the form in that plugin and returns its id / shortcode (place it with insert-form). recipient_email is REQUIRED and must come from the user.', 'blockive-premium-addon-for-block');
+		if (Bpafb_Mcp_Integrations::has_form_block()) {
+			return __('Creates a working form. plugin "blockive" (recommended, no extra plugin): builds a Blockive Form block - pass post_id (+ parent_id / before / after) to place it right away, or omit post_id to get the block node back. plugin "cf7" or "mveous": creates the form in that plugin and returns its id / shortcode (place it with insert-form). recipient_email is REQUIRED and must come from the user.', 'blockive-premium-addon-for-block');
+		}
+		return __('Creates a working form in Contact Form 7 (plugin "cf7", must be active) or Mveous Contact Form (plugin "mveous") and returns its id / shortcode. Place it with insert-form. recipient_email is REQUIRED and must come from the user.', 'blockive-premium-addon-for-block');
+	}
+
+	/**
+	 * @return string[] Form plugins this ability can create forms in.
+	 */
+	private function plugins()
+	{
+		return Bpafb_Mcp_Integrations::has_form_block() ? ['blockive', 'cf7', 'mveous'] : ['cf7', 'mveous'];
 	}
 
 	protected function get_input_schema()
@@ -101,7 +112,7 @@ class Bpafb_Mcp_Create_Form_Ability extends Bpafb_Mcp_Element_Ability
 			'type'       => 'object',
 			'required'   => ['recipient_email'],
 			'properties' => [
-				'plugin'          => ['type' => 'string', 'enum' => ['blockive', 'cf7', 'mveous'], 'default' => 'blockive'],
+				'plugin'          => ['type' => 'string', 'enum' => $this->plugins(), 'default' => $this->plugins()[0]],
 				'title'           => ['type' => 'string', 'default' => 'Contact form'],
 				'fields'          => ['type' => 'array', 'items' => ['type' => 'object'], 'description' => '[{"type":"name|email|tel|text|textarea|select|radio|checkbox|acceptance|date|number|url","label":"Name","required":true,"width":"50","options":["A","B"]}]. Empty = name, email, message.'],
 				'recipient_email' => ['type' => 'string'],
@@ -124,7 +135,10 @@ class Bpafb_Mcp_Create_Form_Ability extends Bpafb_Mcp_Element_Ability
 		if (!is_email($email)) {
 			return $this->bad_request(__('recipient_email must be a valid email address. Ask the user where messages should go.', 'blockive-premium-addon-for-block'));
 		}
-		$plugin = isset($input['plugin']) ? sanitize_key($input['plugin']) : 'blockive';
+		$plugin = isset($input['plugin']) ? sanitize_key($input['plugin']) : $this->plugins()[0];
+		if (!in_array($plugin, $this->plugins(), true)) {
+			return $this->bad_request(sprintf('plugin must be one of: %s.', implode(', ', $this->plugins())));
+		}
 		$title  = sanitize_text_field($input['title'] ?? 'Contact form');
 		$fields = isset($input['fields']) && is_array($input['fields']) ? $input['fields'] : [];
 
