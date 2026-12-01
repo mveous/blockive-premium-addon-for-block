@@ -191,6 +191,11 @@
 	dashboard.querySelector( '[data-mcp-copy]' )?.addEventListener( 'click', function () {
 		bpafbMcpCopyText( document.getElementById( 'bpafb-mcp-endpoint-input' ).value, this );
 	} );
+	dashboard.querySelectorAll( '[data-mcp-copy-target]' ).forEach( function ( button ) {
+		button.addEventListener( 'click', function () {
+			bpafbMcpCopyText( document.getElementById( button.dataset.mcpCopyTarget ).value, button );
+		} );
+	} );
 	dashboard.querySelectorAll( '[data-mcp-revoke]' ).forEach( function ( button ) {
 		button.addEventListener( 'click', function () {
 			bpafbMcpRevokeConnection( button.dataset.mcpRevoke );

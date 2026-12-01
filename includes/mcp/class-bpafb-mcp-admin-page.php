@@ -1041,6 +1041,16 @@ class Bpafb_Mcp_Admin_Page {
 							</div>
 						</div>
 
+						<div class="bpafb-mcp-endpoint-box">
+							<label for="bpafb-mcp-claude-code-input"><?php esc_html_e( 'Claude Code: run this command in your terminal, then type /mcp in Claude Code and sign in to WordPress.', 'blockive-premium-addon-for-block' ); ?></label>
+							<div class="bpafb-mcp-endpoint-input-wrap">
+								<input type="text" readonly value="<?php echo esc_attr( 'claude mcp add --transport http --scope user blockive ' . $endpoint ); ?>" id="bpafb-mcp-claude-code-input" />
+								<button type="button" class="button" data-mcp-copy-target="bpafb-mcp-claude-code-input">
+									<?php esc_html_e( 'Copy command', 'blockive-premium-addon-for-block' ); ?>
+								</button>
+							</div>
+						</div>
+
 						<p class="bpafb-mcp-connect-note"><?php esc_html_e( 'Enable the MCP server in Server Control. Web assistants need a publicly reachable HTTPS URL. Paste the URL into your assistant, then sign in to WordPress and approve access.', 'blockive-premium-addon-for-block' ); ?></p>
 
 						<div class="bpafb-mcp-connect-grid">
