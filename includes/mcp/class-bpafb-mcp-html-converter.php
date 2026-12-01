@@ -168,6 +168,10 @@ class Bpafb_Mcp_Html_Converter
 			}
 		}
 
+		$blocks = self::replace_missing_blocks($blocks);
+		$header = self::replace_missing_blocks($header);
+		$footer = self::replace_missing_blocks($footer);
+
 		$needs = [];
 		$json  = wp_json_encode([$blocks, $header, $footer]);
 		if (false !== strpos((string) $json, '"block":"form"')) {
@@ -183,7 +187,7 @@ class Bpafb_Mcp_Html_Converter
 			'footer'        => $footer,
 			'not_converted' => array_values(array_unique(self::$not_converted)),
 			'needs_user'    => $needs,
-			'next'          => 'create-page (draft) then save-page with "blocks". Header / footer: create-template kind "header" / "footer" with content = these blocks (add tb-site-logo, a mega-menu and tb-copyright where the design has a logo / menu / copyright). Then validate-blocks and preview-page.',
+			'next'          => 'create-page (draft) then save-page with "blocks". Header / footer: create-template kind "header" / "footer" with content = these blocks (add core/site-logo, core/navigation and a copyright paragraph where the design has a logo / menu / copyright). Then validate-blocks and preview-page.',
 		];
 	}
 
@@ -206,7 +210,71 @@ class Bpafb_Mcp_Html_Converter
 		self::$not_converted = [];
 		self::read_styles($dom);
 		$body = $dom->getElementsByTagName('body')->item(0);
-		return $body ? self::convert_children($body, new DOMXPath($dom)) : [];
+		return $body ? self::replace_missing_blocks(self::convert_children($body, new DOMXPath($dom))) : [];
+	}
+
+	/**
+	 * Swaps blocks this site does not have (Pro-only blocks such as
+	 * icon-list, blockquote, form, google-maps, video-playlist) for core
+	 * blocks, or drops them with a note in not_converted.
+	 *
+	 * @param array[] $nodes
+	 * @return array[]
+	 */
+	private static function replace_missing_blocks(array $nodes)
+	{
+		$out = [];
+		foreach ($nodes as $node) {
+			if (!is_array($node) || empty($node['block'])) {
+				continue;
+			}
+			if (!empty($node['inner']) && is_array($node['inner'])) {
+				$node['inner'] = self::replace_missing_blocks($node['inner']);
+			}
+			if ('' !== Bpafb_Mcp_Block_Catalog::resolve($node['block'])) {
+				$out[] = $node;
+				continue;
+			}
+
+			$attrs = isset($node['attrs']) && is_array($node['attrs']) ? $node['attrs'] : [];
+			switch ($node['block']) {
+				case 'icon-list':
+					$items = [];
+					foreach ((array) ($attrs['items'] ?? []) as $item) {
+						$text    = (string) ($item['text'] ?? '');
+						$items[] = [
+							'block' => 'core/list-item',
+							'attrs' => ['content' => !empty($item['url']) ? '<a href="' . esc_url($item['url']) . '">' . $text . '</a>' : $text],
+						];
+					}
+					if ($items) {
+						$out[] = ['block' => 'core/list', 'attrs' => [], 'inner' => $items];
+					}
+					break;
+				case 'blockquote':
+					$out[] = [
+						'block' => 'core/quote',
+						'attrs' => ['citation' => (string) ($attrs['author'] ?? '')],
+						'inner' => [['block' => 'core/paragraph', 'attrs' => ['content' => (string) ($attrs['content'] ?? '')]]],
+					];
+					break;
+				case 'video-playlist':
+					$url = isset($attrs['items'][0]['url']) ? (string) $attrs['items'][0]['url'] : '';
+					if ('' !== $url) {
+						$out[] = ['block' => 'video', 'attrs' => ['videoUrl' => $url]];
+					}
+					break;
+				case 'form':
+					self::$not_converted[] = 'A form was left out. Ask the user which email should get the messages, then use create-form (plugin "cf7") and insert-form.';
+					break;
+				default:
+					self::$not_converted[] = sprintf('The "%s" block is not available on this site and was left out.', $node['block']);
+					if (!empty($node['inner'])) {
+						$out = array_merge($out, $node['inner']);
+					}
+			}
+		}
+		return $out;
 	}
 
 	/* ------------------------------------------------------------------
