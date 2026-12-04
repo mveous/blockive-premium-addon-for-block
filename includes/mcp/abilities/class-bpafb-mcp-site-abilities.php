@@ -287,7 +287,7 @@ class Bpafb_Mcp_Get_Website_Capabilities_Ability extends Bpafb_Mcp_Ability
 			'can_upload_images'    => current_user_can('upload_files'),
 			'can_manage_templates' => $tpl ? current_user_can($tpl->cap->edit_posts) : false,
 			'user'                 => wp_get_current_user()->user_login,
-			'via'                  => Bpafb_Mcp_OAuth::via_label() ?: 'application password',
+			'via'                  => Bpafb_Mcp_OAuth::via_label() ?: 'wordpress login',
 		];
 	}
 }

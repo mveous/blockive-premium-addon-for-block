@@ -653,3 +653,5 @@ div[class*="notice-"] {
 	opacity: 0.01;
 	z-index: -1;
 }
+.bpafb-mcp-token-form label[for] { display:block; font-weight:600; margin-bottom:4px; }
+.bpafb-mcp-token-form input[type="text"] { width:100%; max-width:360px; }

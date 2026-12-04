@@ -7,7 +7,7 @@ description: Use when the user wants to build, redesign or edit a page or websit
 
 You are connected to the user's WordPress site through the `blockive-wordpress` MCP server. Build **native block-editor pages with Blockive blocks**, never one big HTML blob.
 
-If no site is connected yet (the tools only show `connect-site`), ask the user for the website address, WordPress username and Application Password, then call `connect-site`. It checks the login and saves it.
+If no site is connected yet (the tools only show `connect-site`), ask the user for the website address and a connection token (WordPress admin, Blockive, MCP, Connection tokens), then call `connect-site`. It checks the token and saves it.
 
 ## Order of preference
 1. Blockive blocks (`list-blocks`, `search-blocks`, `map-design-to-blocks`): container for every section / row / column, heading, button, icon-box, image-box, funfact, pricing-table, faq, tabs, testimonial, team. Use only blocks that `list-blocks` returns.

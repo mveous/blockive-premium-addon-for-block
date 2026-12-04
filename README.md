@@ -97,7 +97,7 @@ Once connected, the assistant can:
 You stay in control:
 
 - **ChatGPT** connects with an OAuth login that a site administrator approves and can revoke.
-- **Claude** (Claude Code or Claude Desktop) connects with a WordPress Application Password created on the Blockive MCP screen.
+- **Claude** (Claude Code or Claude Desktop) connects with a connection token created on the Blockive MCP screen (Connection tokens). The token works only with Blockive's MCP server, not as a WordPress password.
 - The assistant is **read-only until you turn on "Let AI edit content"**, and you can switch the MCP server off at any time.
 - Everything starts as a **draft**. The assistant asks before publishing or deleting anything.
 - Every page change is saved as a **revision**, so you can roll back.
